@@ -248,7 +248,7 @@ Unde a ajuns fiecare lucru din lista de mai jos:
 
 Necopiate intenționat: orice ține de Thomas (portret, referințe, voce, amprentă, LongCat), scripturile și replicile episoadelor, brandul Siphon, registrul de cotă HF, Kaggle.
 
-Verificat în sesiune: toate fișierele Python se compilează; modelul se construiește cu `cairo` fals (`ep010.py … --list`: 99 de scene, fără goluri/repetări); modulele de sunet se importă; workflow-urile sunt YAML valid. Imaginea reală: `model-stills.yml` (cadre pe `renders:stills/model-run-N/`).
+Verificat în sesiune: toate fișierele Python se compilează; modelul se construiește cu `cairo` fals (`ep010.py … --list`: 99 de scene, fără goluri/repetări); modulele de sunet se importă; workflow-urile sunt YAML valid. Imaginea reală: `model-stills.yml`, run 1 reușit (7 dec 2026): 6 cadre 1080p pe `renders:stills/model-run-1/` (t = 12, 95, 180, 300, 420, 500 s), verificate: Fredoka se încarcă, culorile kitului sunt cele vii, fără vignetă, marionete, recuzită, fundaluri și text întregi. Motorul curățat randează corect.
 
 ### Lista de pornire (cum era în predare)
 
