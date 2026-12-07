@@ -16,6 +16,10 @@ Regula proprietarului (7 dec 2026, 23:51): ce discutăm și nu are obiecții = a
 - Final: „race” pe larg, apoi „There's a second ending.” (slowdown), bifurcația lăsată deschisă.
 - Onestitate: o replică la început („a scenario, not a prophecy”), „as of this video” la cifre, fiecare afirmație cu sursă; analiza din nov 2026 spusă ca preliminară (chiar autorii o numesc așa).
 
+## Lungime (propusă 7 dec 2026, 23:55)
+- **~12 min (interval 11–13)**. Măsurat pe primele rezultate la „AI 2027”: documentarele mari ale canalelor mari au 34–39 min (Species 37:45, AI In Context 34:11, TheAIGRID 39:18); canalele mici/medii care câștigă au 10–22 min (Doodle Brain 9:48, Fireship 11:37, Rutger Bregman 12:40, Before the Gurus 17:46, Contraryian 21:43).
+- La scene ≤ 5 s: ~12 min ≈ 160–180 de scene. Peste 8 min = mid-roll.
+
 ## Ritm (acceptat)
 - **Tot timpul în alertă. Nicio scenă peste 5 s** (~14 cuvinte max. la ~2,8 cuvinte/s) → ~130–150 de scene pentru ~10 min; scriptul scris direct în bucăți de o frază scurtă.
 - Fiecare scenă se mișcă; schimbare de cadru la 2–3 scene (prim-plan / larg / alt unghi).
