@@ -114,6 +114,18 @@ Copii eșuate: VisiFact (0,8k–7k pe video), The Smart Bro 2,6k, Say it clearly
   - **Qwen3-TTS 1.7B VoiceDesign** (Apache-2.0): vocea se descrie în text („a British man…”), 10 limbi. Risc: descrierea în text e mai puțin controlabilă (lecția Ming de pe canalul-frate: oscilează între extreme), rulează pe GPU (cotă), iar pipeline-ul nostru de CPU nu e făcut pentru el.
   - **Chatterbox** (MIT) și **Step-Audio-EditX** (Apache-2.0): clonează dintr-o referință, nu creează o voce nouă de la zero → utile doar ca rezervă, după ce există o referință.
   - Excluse (necomerciale): Breeze TTS 2, Fish Audio S2 Pro, Higgs Audio V3, Voxtral TTS.
+- **Unealta aleasă (proprietarul, 7 dec 2026, 11:29): ZONOS3-Mini, Voice Studio în browser prin WebGPU.** Verificat pe Mac-ul proprietarului, în Chrome: merge („In this browser”), la prima deschidere descarcă ~920 MB (model + codec), apoi randează local, **fără cotă Hugging Face**; „Auto” poate rămâne pornit aici (nu costă nimic).
+- Voci englezești de bază în studio: Cillian (Irish M), Imogen (British F), Jett (energetic M), Morgana (witch F), **Rupert (British M, baza lui Thomas)**, Sakura (anime F), Savannah (American F), **Thaddeus (announcervoice M)**, Willow (asmr F), Wyatt (American M). Singurul bărbat britanic nativ e Rupert.
+- **3 candidate pregătite și salvate la „Your voices” în browserul proprietarului** (același text de test, de ascultat și ales de el; Claude nu le poate auzi):
+
+  | Nume în studio | Bază | Accent | Vârstă | Restul |
+  |---|---|---|---|---|
+  | `Whyforia A - Thaddeus England 52` | Thaddeus en announcervoice M 1 | England 1.50 (starting point „BBC newsreader”) | ~52 | textură spre Authority, Room +5.7, Calm ×4, restul implicit |
+  | `Whyforia B - Cillian England 47` | Cillian en Irish M 1 | England 1.50 („BBC newsreader”) | ~48 | la fel |
+  | `Whyforia C - Rupert British 60` | Rupert en British M 1 | home (britanicul lui propriu) | ~60 | Room +5.7, Calm ×4, Pace implicit (Thomas are ~44 de ani și Pace maxim) |
+
+  Text de test: „Every night, your brain does something strange. It switches off the world, locks your body in place, and starts telling you stories. Some of them you forget by breakfast. Others stay with you for years. So what is actually going on in there? Let's start at the very beginning.”
+- Capcane în studio: pinul de pe harta de accente nu se lasă tras fiabil din automatizare (rămâne în Irlanda/Țara Galilor sau în mare) → pentru accent englezesc se apasă starting point-ul **„BBC newsreader”** (pune England 1.50 + Authority + Room +2.0 și șterge mutările de dinainte, deci se apasă primul); schimbarea vocii de bază șterge și ea mutările; butonul „Calm” duce direct la ×4.
 - După alegere: fișierul de referință în `whyforia-core/voices/`, amprenta `.pt`, apoi totul pe CPU în GitHub Actions ($0).
 
 ## 6. Ce există deja și se refolosește direct (din ep. 010 Siphon Files, „The Wrong Number”)
