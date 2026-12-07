@@ -1,0 +1,70 @@
+name: voice design (ZONOS3 ggml on CPU, steering)
+# Renders candidate narrator voices with the official ZONOS3-Mini C++/ggml CLI on the runner's CPU, with the Voice
+# Studio's steering controls (accent, age, texture, room, mood) as --control flags. Free on a public repo, no HF quota
+# (weights are public, no token). Output: voice-tests branch, voice-design/run-N/ (wav, mp3, report.md).
+on:
+  workflow_dispatch:
+    inputs:
+      candidates:
+        description: "candidates file"
+        default: voices/design/candidates.json
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  ZONOS_SHA: 77a3bafdeb2eb2b99d1c15d2bf3339b6062bfc74
+
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: Zyphra/ZONOS3-Mini
+          ref: ${{ env.ZONOS_SHA }}
+          path: zonos
+          lfs: true
+      - name: Submodules (ggml, textnorm)
+        run: cd zonos && git submodule update --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
+      - name: Cache build
+        id: cbuild
+        uses: actions/cache@v4
+        with:
+          path: zonos/servers/ggml/build
+          key: zonos3-cli-${{ env.ZONOS_SHA }}-v1
+      - name: Build zonos3-cli (CPU)
+        if: steps.cbuild.outputs.cache-hit != 'true'
+        run: |
+          cd zonos/servers/ggml
+          cmake -B build -DCMAKE_BUILD_TYPE=Release > /dev/null
+          cmake --build build -j"$(nproc)" --target zonos3-cli
+      - name: Cache models
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: zonos3-gguf-ptq-steer-v1
+      - name: Tools + models
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -U "huggingface_hub[cli]" faster-whisper soundfile
+          if [ ! -f models/gguf/steer.gguf ]; then
+            hf download Zyphra/ZONOS3-Mini gguf/backbone-ptq.gguf gguf/zac-keep2.gguf gguf/steer.gguf --local-dir models
+          fi
+          ls -la models/gguf
+      - name: Render candidates
+        env:
+          CANDIDATES: ${{ inputs.candidates }}
+        run: python3 scripts/voice_design.py "$CANDIDATES" zonos models out
+      - name: Publish to voice-tests branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/pub && cp out/*.mp3 out/*.wav out/report.md /tmp/pub/ 2>/dev/null || true
+          if git fetch --depth 1 origin voice-tests; then git switch -c voice-tests FETCH_HEAD; else git switch --orphan voice-tests; git rm -rq --cached . 2>/dev/null || true; fi
+          D="voice-design/run-${GITHUB_RUN_NUMBER}"; mkdir -p "$D" && cp /tmp/pub/* "$D"/
+          git add "$D" && git commit -qm "voice design run ${GITHUB_RUN_NUMBER}" && git push -q origin voice-tests
