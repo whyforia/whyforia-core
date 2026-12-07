@@ -44,6 +44,7 @@ Regula proprietarului (7 dec 2026, 23:51): ce discutăm și nu are obiecții = a
 ## Titlu și thumbnail
 - **Titlu ales de proprietar (8 dec 2026, 00:02): „AI 2027: The Prediction They Couldn't Take Back”.**
 - Thumbnail-ul cu calendarul + ochiul: **respins** („trebuie să arate altfel”); idei noi în discuție.
+- **Thumbnail-ul se face după video** (proprietarul, 8 dec 2026, 00:05): desen animat, cu personajele din video, ales în funcție de ce iese la grafică. Ideile din 00:02 (radiera, hârtia mototolită, AI-ul care scrie data, fața care vede, tabla) rămân doar ca pornire.
 
 ### Propunerea inițială (7 dec 2026, 23:59)
 - Regula: „AI 2027” la începutul titlului (expresia căutată; „ai 2027 prediction” e câștigabilă); afirmație, 5–8 cuvinte, un singur gol de curiozitate; fără afirmații pe care sursele nu le susțin („came true”, „will kill us”).
