@@ -1,0 +1,92 @@
+[
+  {
+    "id": "r1",
+    "text": "Every night, your brain does something strange. It switches off the world, locks your body in place, and starts telling you stories.",
+    "ok": true,
+    "tries": [
+      {
+        "seed": 11,
+        "ok": true,
+        "dur_s": 7.33,
+        "words_heard": 1.0,
+        "heard": "Every night your brain does something strange.  It switches off the world, locks your body in place and starts telling you stories.",
+        "gen_s": 4.5
+      }
+    ]
+  },
+  {
+    "id": "r2",
+    "text": "Some of them you forget by breakfast. Others stay with you for years. So what is actually going on in there?",
+    "ok": true,
+    "tries": [
+      {
+        "seed": 11,
+        "ok": true,
+        "dur_s": 5.93,
+        "words_heard": 1.0,
+        "heard": "Some of them you forget by breakfast.  Others stay with you for years.  So what is actually going on in there?",
+        "gen_s": 4.6
+      }
+    ]
+  },
+  {
+    "id": "r3",
+    "text": "Here's the odd part. For about two hours a night, the part of your brain that checks whether things make sense simply goes quiet.",
+    "ok": true,
+    "tries": [
+      {
+        "seed": 11,
+        "ok": true,
+        "dur_s": 6.27,
+        "words_heard": 1.0,
+        "heard": "Here's the odd part. For about two hours a night, the part of your brain that checks  whether things make sense simply goes quiet.",
+        "gen_s": 4.1
+      }
+    ]
+  },
+  {
+    "id": "r4",
+    "text": "That's why flying feels normal, and why your old school teacher can turn into a talking fox without you raising an eyebrow.",
+    "ok": true,
+    "tries": [
+      {
+        "seed": 11,
+        "ok": true,
+        "dur_s": 6.53,
+        "words_heard": 1.0,
+        "heard": "That's why flying feels normal, and why your old school teacher can turn into a talking  fox without you raising an eyebrow.",
+        "gen_s": 4.1
+      }
+    ]
+  },
+  {
+    "id": "r5",
+    "text": "Scientists have argued about this for more than a hundred years. Some say dreams are rehearsal. Others say they're just noise. And a few think they're something far more interesting.",
+    "ok": true,
+    "tries": [
+      {
+        "seed": 11,
+        "ok": true,
+        "dur_s": 9.87,
+        "words_heard": 1.0,
+        "heard": "Scientists have argued about this for more than a hundred years.  Some say dreams are rehearsal.  Others say they're just noise.  And a few think they're something far more interesting.",
+        "gen_s": 5.5
+      }
+    ]
+  },
+  {
+    "id": "r6",
+    "text": "Today, we're going to look at every one of those ideas, one level at a time. Let's start at the very beginning.",
+    "ok": true,
+    "tries": [
+      {
+        "seed": 11,
+        "ok": true,
+        "dur_s": 6.8,
+        "words_heard": 1.0,
+        "heard": "Today, we're going to look at every one of those ideas, one level at a time.  Let's start at the very beginning.",
+        "gen_s": 4.2
+      }
+    ]
+  }
+]
