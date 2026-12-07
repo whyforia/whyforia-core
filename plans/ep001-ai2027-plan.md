@@ -41,7 +41,11 @@ Regula proprietarului (7 dec 2026, 23:51): ce discutăm și nu are obiecții = a
 - ai-2027.com nu are licență de reutilizare → citate scurte cu sursa, parafrază; fără textul sau graficele lor.
 - Surse primare: ai-2027.com; blog.aifutures.org (Grading AI 2027's 2025 Predictions, 12 feb 2026; Q2.5 update, 16 aug 2026; Q3.5 update, 10 nov 2026).
 
-## Titlu și thumbnail (propunere 7 dec 2026, 23:59 — decizia finală e a proprietarului)
+## Titlu și thumbnail
+- **Titlu ales de proprietar (8 dec 2026, 00:02): „AI 2027: The Prediction They Couldn't Take Back”.**
+- Thumbnail-ul cu calendarul + ochiul: **respins** („trebuie să arate altfel”); idei noi în discuție.
+
+### Propunerea inițială (7 dec 2026, 23:59)
 - Regula: „AI 2027” la începutul titlului (expresia căutată; „ai 2027 prediction” e câștigabilă); afirmație, 5–8 cuvinte, un singur gol de curiozitate; fără afirmații pe care sursele nu le susțin („came true”, „will kill us”).
 - Variante:
   1. **AI 2027: The Prediction They Couldn't Take Back** (recomandată)
