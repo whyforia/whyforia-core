@@ -1,0 +1,36 @@
+{
+  "name": "round_orange",
+  "note": "Character B (ep. 010): round orange head, big oval eyes, thick brows, navy crew-neck jumper, black rubber-hose legs, black mittens and round shoes",
+  "colors": {
+    "skin": "#F2A86A",
+    "jumper": "#22356B",
+    "limb": "#111114",
+    "line": "#111114",
+    "eye": "#FFFFFF",
+    "pupil": "#111114",
+    "mouth": "#6B1E24",
+    "tongue": "#E9767A",
+    "teeth": "#FFFFFF"
+  },
+  "dims": {
+    "head_r": 146,
+    "head_y": -318,
+    "eye_dx": 58,
+    "eye_y": -334,
+    "eye_rx": 46,
+    "eye_ry": 54,
+    "pupil_r": 16,
+    "brow_y": -406,
+    "mouth_y": -250,
+    "shoulder_dx": 92,
+    "shoulder_y": -188,
+    "sleeve_w": 46,
+    "hip_dx": 42,
+    "leg_len": 128,
+    "leg_w": 30,
+    "shoe_rx": 54,
+    "shoe_ry": 27,
+    "hand_r": 31,
+    "line_w": 6
+  }
+}

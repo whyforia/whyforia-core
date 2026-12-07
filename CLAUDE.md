@@ -38,13 +38,15 @@ Al doilea canal YouTube al proprietarului, **separat complet de Siphon Files**: 
 | 2026-12-06 | A oscilat (animațiile pe Siphon Files cu vocea lui Thomas vs. canal nou); seara a revenit: formatul EverythingProfessor (psihologie / curiozitate, „Every X Explained”) se potrivește unui canal separat, nu Siphon Files |
 | 2026-12-07 | **Decizie: pornim Whyforia.** Întâi spațiu separat pe GitHub, apoi canalul. Proprietarul a creat organizația și cele două repo-uri; Claude a instalat aplicația și a împins primul commit |
 | 2026-12-07 | Acest document de predare scris, ca discuția să continue într-o sesiune nouă |
+| 2026-12-07 | **`whyforia-core` populat** (pasul 2 din secțiunea 3) din `siphon-ep010` și `siphon-core`, după lista din secțiunea 12: motorul, kitul toon, marioneta, scripturile, sunetul, workflow-urile, fontul, research-ul, candidatele de voce, `PIPELINE-episod-nou.md` rescris pentru Whyforia. Motorul curățat: fără temele și marca Siphon, variabile `WHY_*`. Fără Thomas (nici referință, nici amprentă), fără scripturi, fără date personale. Detalii în secțiunea 12 |
+| 2026-12-07 | Constatat: `whyforia/whyforia-core` și `whyforia/whyforia-ep001` sunt **publice** (runner-ele standard sunt gratuite; tot conținutul e vizibil). Rămâne așa până decide proprietarul altfel |
 
 ## 3. Ce urmează (în ordine)
 
 1. **Două decizii de la proprietar** (singurele lucruri de întrebat):
    - **direcția de pornire** (secțiunea 4.5): „Your Life as Every Rank/Level of X” cu personaj animat (recomandarea din research) sau „Every X Explained” pe minte și curiozități (cererea cea mai mare, cel mai aglomerat) sau „How it works” (ideea lui inițială);
    - **vocea naratorului**: ce voce a ales în Voice Studio. Fără ea se poate lucra la tot restul.
-2. **Populează `whyforia-core`** din repo-urile Siphon Files (lista exactă în secțiunea 12): motorul `engine.py`, kitul `toon.py`, marioneta, uneltele de voce/ASR/LanguageTool, sunetul, subtitrările, workflow-urile. **Nimic din conținutul Siphon Files** (fără Thomas, fără scripturi, fără brand) și **nicio dată personală a proprietarului**.
+2. ✅ **Făcut 7 dec 2026** (detalii în secțiunea 12; verificarea pe imagine: workflow `model-stills.yml`). ~~Populează `whyforia-core`~~ din repo-urile Siphon Files (lista exactă în secțiunea 12): motorul `engine.py`, kitul `toon.py`, marioneta, uneltele de voce/ASR/LanguageTool, sunetul, subtitrările, workflow-urile. **Nimic din conținutul Siphon Files** (fără Thomas, fără scripturi, fără brand) și **nicio dată personală a proprietarului**.
 3. **Identitate vizuală din cod** (PIL / Cairo, pe CPU): avatar 800x800, banner 2560x1440 cu textul în zona sigură 1546x423, watermark 150x150, stil de thumbnail. Modele: `siphon-core/brand/make_banner.py`, `siphon-ep010/thumbnails/make_ep010_v3.py`.
 4. **Canalul în YouTube Studio** (Chrome cu extensia Claude): creare ca brand account separat, handle `@whyforia`, descriere, cuvinte-cheie, țară, limbă, avatar, banner, watermark, playlist. Parolele, codurile de verificare și verificarea prin telefon rămân la proprietar.
 5. **Vocea**: după alegere, referință de 45–60 s + amprentă (`model.embed_speaker`), ca la `siphon-core/presenter/siphon_narrator_v1_embedding.pt`; apoi generare pe CPU în Actions.
@@ -184,7 +186,7 @@ Principiu: **nimic nu depinde de calculatorul proprietarului; cost de rulare apr
 
 ### 8.5 Randarea și livrarea
 - `render-epNNN.yml`: `scale=1` → 1080p + previzualizare 720p; `scale=2` → 4K; `stills="10 95 300"` → doar cadre pe branch-ul `renders`. Joburi CPU în paralel → concat + sunet → **Release** `epNNN-render-N`. O sesiune Claude nu poate crea Release-uri sau tag-uri (403); workflow-ul poate. Release-ul se citește cu `gh api repos/<org>/<repo>/releases/tags/<tag>`.
-- Pe repo **privat** minutele Actions se numără (2.000/lună pe organizație); pe repo **public** runner-ele standard sunt gratuite, dar tot conținutul e vizibil: niciodată secrete sau date personale în fișiere ori loguri. De decis pentru `whyforia/*`.
+- Pe repo **privat** minutele Actions se numără (2.000/lună pe organizație); pe repo **public** runner-ele standard sunt gratuite, dar tot conținutul e vizibil: niciodată secrete sau date personale în fișiere ori loguri. `whyforia/whyforia-core` și `whyforia/whyforia-ep001` sunt **publice** (verificat 7 dec 2026).
 - Media mare nu intră în git: Release-uri sau branch-ul `renders`.
 - 4K doar cu acordul proprietarului. Videoul mare îl alege proprietarul în fereastra de upload (extensia Chrome urcă fișiere de maximum 3,8 MB, din directorul sesiunii).
 
@@ -224,7 +226,31 @@ Principiu: **nimic nu depinde de calculatorul proprietarului; cost de rulare apr
 9. **4K cu acord** → upload și programare în Studio.
 10. **CLAUDE.md** la zi după fiecare pas, commit + push.
 
-## 12. Ce se copiază în `whyforia-core` (lista de pornire)
+## 12. Ce s-a copiat în `whyforia-core` (făcut 7 dec 2026)
+
+Unde a ajuns fiecare lucru din lista de mai jos:
+
+| În `whyforia-core` | Ce e | Schimbat față de sursă |
+|---|---|---|
+| `graphics/motion/engine.py` | motorul | fără temele ep002–ep007, fără fundalurile lor, fără `siphon_mark` și fără vignetă; paleta implicită = hârtie crem de desen animat; `ACCENT` (cu `AMBER` ca alias); `WHY_SCALE`, `WHY_THEME` (gol = scenele pictează tot cadrul, `paper` = buline + monede), `WHY_HEAD` / `WHY_MONO` / `WHY_SERIF` |
+| `graphics/motion/toon.py` | kitul toon | doar comentarii |
+| `graphics/motion/_model_ep010/` | `scenes_pb1.py`, `scenes_pb2.py`, `ep010.py`, `ep010_full.timeline.json` | căile spre `../engine.py` și `../toon.py`; conținutul e al episodului-model (apare „SIPHON FILES” pe cartoane), nu se refolosește ca atare |
+| `graphics/puppet/` | marioneta v1 + `puppet-demo.yml` | — |
+| `scripts/` | `tts_lines.py`, `asr_check.py`, `cut_mix_lines.py`, `lt_check.py`, `make_captions_ep010.py`, `build_captions_ep010.py`, `sfx_gen.py` | `tts_lines.py` citește amprenta din `WHY_VOICE` (implicit `voices/whyforia_narrator_v1_embedding.pt`) și se oprește cu mesaj clar cât timp vocea nu există; `lt_check.py` ia limba din `LT_LANG` (implicit `en-US`) |
+| `sound/` | `episode_mix.py`, `heist_design.py`, `heist_tracks.py`, `sfx_layer.py`, `sting_design.py` + dependențele lor `teaser_mix.py`, `underscore_design.py`; `_model_ep010/ep010_mix.py` | codul neschimbat (în `episode_mix.py` a rămas planul ep. 001 al canalului-frate ca exemplu; `sfx_layer.py` are o funcție legată de montajul acelui episod); de curățat când se scrie primul mix Whyforia |
+| `.github/workflows/` | `tts-lines`, `asr-check`, `asr-mix`, `lt-check`, `render-episode` (fost `render-ep010`), `thumbs-episode` (fost `thumbs-ep010`), `blender`, `rhubarb`, `sfx-gen`, `fetch-font`, `puppet-demo` + **`model-stills`** (nou) | episodul e parametru (`ep=ep001`), nu mai e scris în fișier; fișierele de ieșire se numesc `whyforia_<ep>_…`; toate doar `workflow_dispatch` |
+| `thumbnails/_model_ep010/make_ep010_v3.py` | model de thumbnail din cod | căile; scrie în `thumbnails/_model_ep010/out/` |
+| `fonts/` | `Fredoka.ttf`, `Fredoka-OFL.txt` | — |
+| `brand/_model_siphon/make_banner.py` | model de banner cu zona sigură | neschimbat (are căi și titlu Siphon; e doar de citit) |
+| `research/` | cele 6 fișiere | — |
+| `voices/explainer/` | README + cele 3 candidate respinse | — |
+| `PIPELINE-episod-nou.md` | procesul unui episod | rescris pentru Whyforia |
+
+Necopiate intenționat: orice ține de Thomas (portret, referințe, voce, amprentă, LongCat), scripturile și replicile episoadelor, brandul Siphon, registrul de cotă HF, Kaggle.
+
+Verificat în sesiune: toate fișierele Python se compilează; modelul se construiește cu `cairo` fals (`ep010.py … --list`: 99 de scene, fără goluri/repetări); modulele de sunet se importă; workflow-urile sunt YAML valid. Imaginea reală: `model-stills.yml` (cadre pe `renders:stills/model-run-N/`).
+
+### Lista de pornire (cum era în predare)
 
 | Din | Ce | Observații |
 |---|---|---|
@@ -273,3 +299,4 @@ Excluse: FLUX.1-dev, Qwen-Image-2.1, MiniMax-H3-Image, NanoAvatar, Fish Audio, H
 | 2026-12-06 | Nume: Whyforia. Voce: narator american calm, matur (40+), aleasă de proprietar în Voice Studio (în curs) |
 | 2026-12-07 | Pornim canalul. Organizația GitHub `whyforia` cu `whyforia-core` și `whyforia-ep001`; aplicația Claude instalată |
 | 2026-12-07 | Document de predare scris (acest fișier) |
+| 2026-12-07 | `whyforia-core` populat din `siphon-ep010` + `siphon-core` (secțiunea 12); motor fără marca Siphon, variabile `WHY_*`; workflow-uri cu episodul ca parametru |

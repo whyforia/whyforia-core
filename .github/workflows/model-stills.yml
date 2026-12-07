@@ -1,0 +1,46 @@
+name: model stills (engine + toon check, CPU)
+# Renders a few stills of the model episode (graphics/motion/_model_ep010) with the current engine.py and
+# toon.py and pushes them to the renders branch (stills/model-run-N/). Use it after any change to the engine
+# or the toon kit: a still that renders = the kit still works. CPU only, no secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      stills:
+        description: "times in seconds, space separated"
+        default: "12 95 180 300 420 500"
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  WHY_SCALE: "1"
+
+jobs:
+  stills:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-cairo python3-numpy python3-pil ffmpeg fonts-lato fontconfig > /dev/null
+          mkdir -p ~/.local/share/fonts && cp fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f > /dev/null
+          fc-list | grep -i fredoka | head -2
+      - name: Stills
+        env:
+          STILLS: ${{ inputs.stills }}
+        run: |
+          cd graphics/motion/_model_ep010 && mkdir -p /tmp/pub
+          ARGS=""; for t in $STILLS; do ARGS="$ARGS $t /tmp/pub/still_$t.png"; done
+          /usr/bin/python3 ep010.py ep010_full.timeline.json none x.mp4 --still $ARGS
+          for f in /tmp/pub/*.png; do ffmpeg -v error -y -i $f -q:v 3 ${f%.png}.jpg && rm $f; done
+          ls -la /tmp/pub
+      - name: Publish to renders branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin renders; then git switch -c renders FETCH_HEAD; else git switch --orphan renders; fi
+          D="stills/model-run-${GITHUB_RUN_NUMBER}"; mkdir -p "$D" && cp /tmp/pub/* "$D"/
+          git add stills && git commit -qm "model stills run ${GITHUB_RUN_NUMBER}" && git push -q origin renders

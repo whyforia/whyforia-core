@@ -1,0 +1,46 @@
+name: puppet demo (2D puppet + physics, CPU)
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Script in graphics/puppet"
+        default: "demo_coins.py"
+        required: true
+      stills:
+        description: "Only stills at these times (space separated); empty = full video"
+        default: ""
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-cairo python3-pip ffmpeg > /dev/null
+          /usr/bin/python3 -m pip install -q "pymunk>=6.6"
+      - name: Render
+        run: |
+          mkdir -p out && cd graphics/puppet
+          if [ -n "${{ inputs.stills }}" ]; then
+            /usr/bin/python3 ${{ inputs.script }} ../../out/still --stills ${{ inputs.stills }}
+          else
+            /usr/bin/python3 ${{ inputs.script }} ../../out/puppet_demo.mp4
+          fi
+          ls -la ../../out
+      - name: Publish to renders branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          cp -r out /tmp/pout
+          if git fetch --depth 1 origin renders; then git switch -c renders FETCH_HEAD; else git switch --orphan renders; fi
+          D="puppet/run-${GITHUB_RUN_NUMBER}"; mkdir -p "$D" && cp /tmp/pout/* "$D"/
+          git add puppet && git commit -m "puppet demo ${GITHUB_RUN_NUMBER}"
+          for i in 1 2 3 4 5 6; do git push origin renders && break; sleep 5; git pull --rebase origin renders; done
