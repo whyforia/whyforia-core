@@ -28,6 +28,9 @@ jobs:
           ref: ${{ env.ZONOS_SHA }}
           path: zonos
           lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Submodules (ggml, textnorm)
         run: cd zonos && git submodule update --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
       - name: Cache build

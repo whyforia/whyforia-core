@@ -21,14 +21,21 @@ expect_s = len(words) / 2.6          # ~156 words/min
 from faster_whisper import WhisperModel
 asr = WhisperModel("small.en", device="cpu", compute_type="int8")
 
+import numpy as np
+
 def check(wav):
-    a, sr = sf.read(wav)
+    a, sr = sf.read(wav, dtype="float32")
+    if a.ndim > 1:
+        a = a.mean(axis=1)
     dur = len(a) / sr
-    segs, _ = asr.transcribe(wav, language="en", beam_size=5)
+    # faster-whisper takes a 16 kHz float32 array (its own file decoder needs a PyAV it may not get along with)
+    x16 = np.interp(np.arange(0, len(a), sr / 16000.0), np.arange(len(a)), a).astype(np.float32)
+    segs, _ = asr.transcribe(x16, language="en", beam_size=5)
     heard = " ".join(s.text for s in segs)
     hw = re.findall(r"[a-z']+", heard.lower())
     hit = sum(1 for w in words if w in hw) / len(words)
-    ok = (0.6 * expect_s <= dur <= 1.8 * expect_s) and hit >= 0.85
+    extra = len(hw) / len(words)      # > 1.3: the model kept talking past the text
+    ok = (0.6 * expect_s <= dur <= 1.8 * expect_s) and hit >= 0.85 and extra <= 1.3
     return ok, dur, hit, heard.strip()
 
 rows = []
