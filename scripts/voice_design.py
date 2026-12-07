@@ -37,8 +37,8 @@ for c in cfg["candidates"]:
     best = None
     for seed in c.get("seeds", cfg["seeds"]):
         wav = os.path.join(out, f"{c['id']}_s{seed}.wav")
-        cmd = [cli, backbone, "--tts", text, wav, "--speaker-embedding", emb, "--seed", str(seed),
-               "--language", cfg.get("language", "en_us"), "--cpu"]
+        # zonos3-cli --tts takes no --language (text normalization is en_us; --language is for --phonemize only)
+        cmd = [cli, backbone, "--tts", text, wav, "--speaker-embedding", emb, "--seed", str(seed), "--cpu"]
         for k, v in c["controls"].items():
             cmd += ["--control", f"{k}={v}"]
         t = time.time()
