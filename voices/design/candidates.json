@@ -2,19 +2,63 @@
   "note": "Candidate British narrator voices for Whyforia. Controls are the Voice Studio's steering directions (set.direction = dose), see voices/design/README.md.",
   "text": "Every night, your brain does something strange. It switches off the world, locks your body in place, and starts telling you stories. Some of them you forget by breakfast. Others stay with you for years. So what is actually going on in there? Let's start at the very beginning.",
   "language": "en_gb",
-  "seeds": [11, 23, 37],
+  "seeds": [
+    11,
+    23,
+    37
+  ],
   "candidates": [
-    {"id": "A_thaddeus_bbc", "label": "Thaddeus + England accent, authority, ~52, calm",
-     "base": "Thaddeus_en-announcervoice_M_1",
-     "controls": {"accents_en.british": 1.5, "texture.authoritative": 3, "identity.age": 1.0, "room.clean": 4, "emotions.serene": 4}},
-    {"id": "B_cillian_england", "label": "Cillian + England accent, deeper, ~48, calm",
-     "base": "Cillian_en-Irish_M_1",
-     "controls": {"accents_en.british": 1.5, "texture.deep": 2, "identity.age": 0.6, "room.clean": 4, "emotions.serene": 4}},
-    {"id": "C_rupert_older", "label": "Rupert (British) older ~60, deeper, slower, calm (far from Thomas)",
-     "base": "Rupert_en-British_M_1",
-     "controls": {"identity.age": 1.8, "texture.deep": 2, "pitch.pitch": -0.5, "room.clean": 4, "delivery.tempo": -0.5, "emotions.serene": 4}},
-    {"id": "D_wyatt_british", "label": "Wyatt + England accent, authority, ~50, calm",
-     "base": "Wyatt_en-American_M_1",
-     "controls": {"accents_en.british": 1.5, "texture.authoritative": 2, "identity.age": 1.0, "room.clean": 4, "emotions.serene": 4}}
+    {
+      "id": "A_thaddeus_bbc",
+      "label": "Thaddeus + England accent, authority, ~52, calm, Pace max",
+      "base": "Thaddeus_en-announcervoice_M_1",
+      "controls": {
+        "accents_en.british": 1.5,
+        "texture.authoritative": 3,
+        "identity.age": 1.0,
+        "room.clean": 4,
+        "emotions.serene": 4,
+        "delivery.tempo": 3
+      }
+    },
+    {
+      "id": "B_cillian_england",
+      "label": "Cillian + England accent, deeper, ~48, calm, Pace max",
+      "base": "Cillian_en-Irish_M_1",
+      "controls": {
+        "accents_en.british": 1.5,
+        "texture.deep": 2,
+        "identity.age": 0.6,
+        "room.clean": 4,
+        "emotions.serene": 4,
+        "delivery.tempo": 3
+      }
+    },
+    {
+      "id": "C_rupert_older",
+      "label": "Rupert (British) older ~60, deeper, slower, calm (far from Thomas), Pace max",
+      "base": "Rupert_en-British_M_1",
+      "controls": {
+        "identity.age": 1.8,
+        "texture.deep": 2,
+        "pitch.pitch": -0.5,
+        "room.clean": 4,
+        "delivery.tempo": 3,
+        "emotions.serene": 4
+      }
+    },
+    {
+      "id": "D_wyatt_british",
+      "label": "Wyatt + England accent, authority, ~50, calm, Pace max",
+      "base": "Wyatt_en-American_M_1",
+      "controls": {
+        "accents_en.british": 1.5,
+        "texture.authoritative": 2,
+        "identity.age": 1.0,
+        "room.clean": 4,
+        "emotions.serene": 4,
+        "delivery.tempo": 3
+      }
+    }
   ]
 }
