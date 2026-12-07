@@ -41,6 +41,7 @@ Al doilea canal YouTube al proprietarului, **separat complet de Siphon Files**: 
 | 2026-12-07 | **`whyforia-core` populat** (pasul 2 din secțiunea 3) din `siphon-ep010` și `siphon-core`, după lista din secțiunea 12: motorul, kitul toon, marioneta, scripturile, sunetul, workflow-urile, fontul, research-ul, candidatele de voce, `PIPELINE-episod-nou.md` rescris pentru Whyforia. Motorul curățat: fără temele și marca Siphon, variabile `WHY_*`. Fără Thomas (nici referință, nici amprentă), fără scripturi, fără date personale. Detalii în secțiunea 12 |
 | 2026-12-07 | **Vocea: accent britanic, nu american** (proprietarul, 11:27; înlocuiește cerința din 6 dec). Rămâne: engleză, narator calm de documentar, bărbat matur, **altă voce decât Thomas**. Unealta de pe Hugging Face: în curs de ales (comparația în secțiunea 5) |
 | 2026-12-07 | **Vocea aleasă (proprietarul, 21:21): B** = Cillian + accent England 1.5 + deep 2 + vârstă +0,6 + studio 4 + Calm ×4 + **Pace maxim** (run 4 din `voice-design.yml`). Presetul: `voices/whyforia_narrator_v1.json`. Producția vocii: CLI-ul oficial ZONOS3 pe CPU în Actions, cu presetul (`scripts/tts_lines.py`, `tts-lines.yml`), gratuit |
+| 2026-12-07 | **Direcția „Predicții verificate” adăugată ca opțiunea 5** (proprietarul, 23:23), pornind de la videoul Before the Gurus despre Michio Kushi. Research de cerere făcut: `research/predictions-format-2026-12-07.md`. Subiect mare candidat: AI 2027 |
 | 2026-12-07 | Constatat: `whyforia/whyforia-core` și `whyforia/whyforia-ep001` sunt **publice** (runner-ele standard sunt gratuite; tot conținutul e vizibil). Rămâne așa până decide proprietarul altfel |
 
 ## 3. Ce urmează (în ordine)
@@ -104,6 +105,7 @@ Copii eșuate: VisiFact (0,8k–7k pe video), The Smart Bro 2,6k, Say it clearly
 2. **„Every X Explained” — mintea și corpul** (vise, sentimente, somn): cererea cea mai mare, cel mai aglomerat, aproape de teme sensibile. Numele „Whyforia” se potrivește cel mai bine aici.
 3. **„Every Level of X” — curiozități întunecate** (iad, inteligență, bogăție, dark web): cerere mare, dominat de Paint Explainer.
 4. **„How it works”** (ideea inițială: calculator cuantic, mașină, avion): Exploded Works face asta în 3D (15,7k abonați, 19 videouri, 2,61M); în 2D nu am măsurat cererea.
+5. **„Predicții verificate”** (adăugat de proprietar, 7 dec 2026): o predicție concretă, cu an, verificată punct cu punct, pe surse (cărți, reviste, rapoarte, interviuri tipărite), fără înregistrările altora. Cerere măsurată: `research/predictions-format-2026-12-07.md` (Before the Gurus 4,78M cu 14,9k abonați; Doodle Brain, 212 abonați, 95k pe „AI 2027”). Subiectul mare al momentului: **AI 2027**.
 
 ## 5. Vocea Whyforia (aleasă: B, 7 dec 2026)
 
@@ -330,4 +332,5 @@ Excluse: FLUX.1-dev, Qwen-Image-2.1, MiniMax-H3-Image, NanoAvatar, Fish Audio, H
 | 2026-12-07 | Document de predare scris (acest fișier) |
 | 2026-12-07 | Vocea: accent **britanic** (nu american), bărbat matur, calm, diferit de Thomas; unealta în curs de ales (recomandare: ZONOS3-Mini, Voice Studio în browser prin WebGPU) |
 | 2026-12-07 | Vocea aleasă: **B** (Cillian + England 1.5 + deep 2 + vârstă +0,6 + studio + Calm + Pace maxim), generată gratuit pe CPU cu CLI-ul oficial ZONOS3 (`voices/whyforia_narrator_v1.json`) |
+| 2026-12-07 | Opțiunea 5 de direcție: „Predicții verificate”; candidat de subiect mare: AI 2027 |
 | 2026-12-07 | `whyforia-core` populat din `siphon-ep010` + `siphon-core` (secțiunea 12); motor fără marca Siphon, variabile `WHY_*`; workflow-uri cu episodul ca parametru |
