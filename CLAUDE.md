@@ -42,6 +42,8 @@ Al doilea canal YouTube al proprietarului, **separat complet de Siphon Files**: 
 | 2026-12-07 | **Vocea: accent britanic, nu american** (proprietarul, 11:27; înlocuiește cerința din 6 dec). Rămâne: engleză, narator calm de documentar, bărbat matur, **altă voce decât Thomas**. Unealta de pe Hugging Face: în curs de ales (comparația în secțiunea 5) |
 | 2026-12-07 | **Vocea aleasă (proprietarul, 21:21): B** = Cillian + accent England 1.5 + deep 2 + vârstă +0,6 + studio 4 + Calm ×4 + **Pace maxim** (run 4 din `voice-design.yml`). Presetul: `voices/whyforia_narrator_v1.json`. Producția vocii: CLI-ul oficial ZONOS3 pe CPU în Actions, cu presetul (`scripts/tts_lines.py`, `tts-lines.yml`), gratuit |
 | 2026-12-07 | **Direcția „Predicții verificate” adăugată ca opțiunea 5** (proprietarul, 23:23), pornind de la videoul Before the Gurus despre Michio Kushi. Research de cerere făcut: `research/predictions-format-2026-12-07.md`. Subiect mare candidat: AI 2027 |
+| 2026-12-07 | **Regulă de lucru (proprietarul, 23:51):** ce discutăm și nu are obiecții = acceptat și notat pentru planul final; **producția nu pornește până la acceptul lui explicit** (23:30: „doar vorbim”). |
+| 2026-12-07 | Ep. 001 în discuție: **AI 2027**, unghiul „povestea întoarcerii”, dramatic cu final care sperie prin **tensiune** (nu șoc), scene ≤ 5 s, muzică de tensiune continuă, personaje noi doar pentru episod, **fără mascotă Whyforia**. Planul: `plans/ep001-ai2027-plan.md` |
 | 2026-12-07 | Constatat: `whyforia/whyforia-core` și `whyforia/whyforia-ep001` sunt **publice** (runner-ele standard sunt gratuite; tot conținutul e vizibil). Rămâne așa până decide proprietarul altfel |
 
 ## 3. Ce urmează (în ordine)
@@ -332,5 +334,6 @@ Excluse: FLUX.1-dev, Qwen-Image-2.1, MiniMax-H3-Image, NanoAvatar, Fish Audio, H
 | 2026-12-07 | Document de predare scris (acest fișier) |
 | 2026-12-07 | Vocea: accent **britanic** (nu american), bărbat matur, calm, diferit de Thomas; unealta în curs de ales (recomandare: ZONOS3-Mini, Voice Studio în browser prin WebGPU) |
 | 2026-12-07 | Vocea aleasă: **B** (Cillian + England 1.5 + deep 2 + vârstă +0,6 + studio + Calm + Pace maxim), generată gratuit pe CPU cu CLI-ul oficial ZONOS3 (`voices/whyforia_narrator_v1.json`) |
+| 2026-12-07 | Fără mascotă: fiecare episod are personajele lui. Ep. 001 planificat pe AI 2027 (`plans/ep001-ai2027-plan.md`), nepornit |
 | 2026-12-07 | Opțiunea 5 de direcție: „Predicții verificate”; candidat de subiect mare: AI 2027 |
 | 2026-12-07 | `whyforia-core` populat din `siphon-ep010` + `siphon-core` (secțiunea 12); motor fără marca Siphon, variabile `WHY_*`; workflow-uri cu episodul ca parametru |
