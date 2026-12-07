@@ -1,16 +1,21 @@
 name: tts-lines (narrator voice for a list of lines, CPU)
-
+# The Whyforia narrator (voices/whyforia_narrator_v1.json) for every line of a lines.json, with the official ZONOS3
+# ggml CLI on CPU; each line checked with ASR and re-rendered on failure. Output: voice-tests branch, lines/<name>/.
 on:
   workflow_dispatch:
     inputs:
       lines:
-        description: "Path to a lines JSON file in the repo"
-        required: true
+        description: "lines JSON in the repo"
         default: sound/ep001/ep001_lines.json
-      name:
-        description: "Output folder name on the voice-tests branch"
         required: true
+      name:
+        description: "output folder name"
         default: ep001
+        required: true
+      voice:
+        description: "voice preset"
+        default: voices/whyforia_narrator_v1.json
+        required: true
 
 permissions:
   contents: write
@@ -18,29 +23,23 @@ permissions:
 jobs:
   tts:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.11"
-      - uses: actions/cache@v5
-        with:
-          path: ~/.cache/huggingface
-          key: hf-zonos3-mini-v1
-      - name: Install
-        run: |
-          pip install --index-url https://download.pytorch.org/whl/cpu torch
-          pip install "transformers>=4.57" soundfile numpy
-      - name: Generate
-        run: python scripts/tts_lines.py "${{ inputs.lines }}" out
-      - name: Publish to voice-tests branch
+      - uses: ./.github/actions/zonos-setup
+      - name: Render lines
+        env:
+          LINES: ${{ inputs.lines }}
+          VOICE: ${{ inputs.voice }}
+        run: python3 scripts/tts_lines.py "$LINES" out "$VOICE"
+      - name: Publish to voice-tests
+        if: always()
+        env:
+          NAME: ${{ inputs.name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898+github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/pub && cp out/* /tmp/pub/
-          git fetch --depth 1 origin voice-tests || true
-          if git rev-parse --verify -q origin/voice-tests; then git switch -c voice-tests origin/voice-tests; else git switch --orphan voice-tests; fi
-          mkdir -p "lines/${{ inputs.name }}" && cp /tmp/pub/* "lines/${{ inputs.name }}/"
-          git add lines && git commit -m "tts-lines ${{ inputs.name }} (run ${GITHUB_RUN_NUMBER})"
-          for i in 1 2 3 4 5 6; do git push origin voice-tests && break; sleep $((RANDOM%10+5)); git fetch --depth 20 origin voice-tests && git rebase origin/voice-tests || { git rebase --abort; git reset --soft origin/voice-tests; git commit -m "tts-lines ${{ inputs.name }} retry"; }; done
+          mkdir -p /tmp/pub && cp out/* /tmp/pub/ 2>/dev/null || true
+          if git fetch -q --depth 1 origin voice-tests; then git switch -q -c voice-tests FETCH_HEAD; else git switch -q --orphan voice-tests; fi
+          D="lines/${NAME}"; mkdir -p "$D" && cp /tmp/pub/* "$D"/
+          git add "$D" && git commit -qm "tts lines ${NAME} (run ${GITHUB_RUN_NUMBER})" && git push -q origin voice-tests

@@ -1,0 +1,38 @@
+name: zonos setup
+description: Python 3.12, the official ZONOS3-Mini ggml CLIs (zonos3-cli, spk-encoder-cli) built for the runner's CPU, and the GGUF models (public, no token). Everything cached.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - uses: actions/checkout@v5
+      with:
+        repository: Zyphra/ZONOS3-Mini
+        ref: 77a3bafdeb2eb2b99d1c15d2bf3339b6062bfc74
+        path: zonos
+    - shell: bash
+      run: cd zonos && git submodule update --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
+    - id: cbuild
+      uses: actions/cache@v4
+      with:
+        path: zonos/servers/ggml/build
+        key: zonos3-cli-77a3bafdeb2eb2b99d1c15d2bf3339b6062bfc74-v2
+    - if: steps.cbuild.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        cd zonos/servers/ggml
+        cmake -B build -DCMAKE_BUILD_TYPE=Release > /dev/null
+        cmake --build build -j"$(nproc)" --target zonos3-cli spk-encoder-cli
+    - uses: actions/cache@v4
+      with:
+        path: models
+        key: zonos3-gguf-ptq-steer-spk-v2
+    - shell: bash
+      run: |
+        sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+        pip install -q -U huggingface_hub faster-whisper soundfile numpy
+        if [ ! -f models/gguf/spk-encoder.gguf ]; then
+          hf download Zyphra/ZONOS3-Mini gguf/backbone-ptq.gguf gguf/zac-keep2.gguf gguf/steer.gguf gguf/spk-encoder.gguf --local-dir models
+        fi
+        ls -la models/gguf zonos/servers/ggml/build/zonos3-cli zonos/servers/ggml/build/spk-encoder-cli

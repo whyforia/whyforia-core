@@ -40,17 +40,18 @@ Al doilea canal YouTube al proprietarului, **separat complet de Siphon Files**: 
 | 2026-12-07 | Acest document de predare scris, ca discuția să continue într-o sesiune nouă |
 | 2026-12-07 | **`whyforia-core` populat** (pasul 2 din secțiunea 3) din `siphon-ep010` și `siphon-core`, după lista din secțiunea 12: motorul, kitul toon, marioneta, scripturile, sunetul, workflow-urile, fontul, research-ul, candidatele de voce, `PIPELINE-episod-nou.md` rescris pentru Whyforia. Motorul curățat: fără temele și marca Siphon, variabile `WHY_*`. Fără Thomas (nici referință, nici amprentă), fără scripturi, fără date personale. Detalii în secțiunea 12 |
 | 2026-12-07 | **Vocea: accent britanic, nu american** (proprietarul, 11:27; înlocuiește cerința din 6 dec). Rămâne: engleză, narator calm de documentar, bărbat matur, **altă voce decât Thomas**. Unealta de pe Hugging Face: în curs de ales (comparația în secțiunea 5) |
+| 2026-12-07 | **Vocea aleasă (proprietarul, 21:21): B** = Cillian + accent England 1.5 + deep 2 + vârstă +0,6 + studio 4 + Calm ×4 + **Pace maxim** (run 4 din `voice-design.yml`). Presetul: `voices/whyforia_narrator_v1.json`. Producția vocii: CLI-ul oficial ZONOS3 pe CPU în Actions, cu presetul (`scripts/tts_lines.py`, `tts-lines.yml`), gratuit |
 | 2026-12-07 | Constatat: `whyforia/whyforia-core` și `whyforia/whyforia-ep001` sunt **publice** (runner-ele standard sunt gratuite; tot conținutul e vizibil). Rămâne așa până decide proprietarul altfel |
 
 ## 3. Ce urmează (în ordine)
 
 1. **Două decizii de la proprietar** (singurele lucruri de întrebat):
    - **direcția de pornire** (secțiunea 4.5): „Your Life as Every Rank/Level of X” cu personaj animat (recomandarea din research) sau „Every X Explained” pe minte și curiozități (cererea cea mai mare, cel mai aglomerat) sau „How it works” (ideea lui inițială);
-   - **vocea naratorului**: ce voce a ales în Voice Studio. Fără ea se poate lucra la tot restul.
+   - ~~vocea naratorului~~ ✅ aleasă 7 dec 2026: **B** (secțiunea 5).
 2. ✅ **Făcut 7 dec 2026** (detalii în secțiunea 12; verificarea pe imagine: workflow `model-stills.yml`). ~~Populează `whyforia-core`~~ din repo-urile Siphon Files (lista exactă în secțiunea 12): motorul `engine.py`, kitul `toon.py`, marioneta, uneltele de voce/ASR/LanguageTool, sunetul, subtitrările, workflow-urile. **Nimic din conținutul Siphon Files** (fără Thomas, fără scripturi, fără brand) și **nicio dată personală a proprietarului**.
 3. **Identitate vizuală din cod** (PIL / Cairo, pe CPU): avatar 800x800, banner 2560x1440 cu textul în zona sigură 1546x423, watermark 150x150, stil de thumbnail. Modele: `siphon-core/brand/make_banner.py`, `siphon-ep010/thumbnails/make_ep010_v3.py`.
 4. **Canalul în YouTube Studio** (Chrome cu extensia Claude): creare ca brand account separat, handle `@whyforia`, descriere, cuvinte-cheie, țară, limbă, avatar, banner, watermark, playlist. Parolele, codurile de verificare și verificarea prin telefon rămân la proprietar.
-5. **Vocea**: după alegere, referință de 45–60 s + amprentă (`model.embed_speaker`), ca la `siphon-core/presenter/siphon_narrator_v1_embedding.pt`; apoi generare pe CPU în Actions.
+5. **Vocea**: aleasă (B). Referința de ~50 s + amprenta clonată: workflow `voice-reference.yml` (pornit 7 dec 2026, 21:30) → `voices/whyforia_narrator_v1_reference.mp3` + `voices/whyforia_narrator_v1_clone_embedding.npy`; de trimis proprietarului referința.
 6. **Episodul 001** în `whyforia/whyforia-ep001`, după procesul din secțiunea 11.
 
 ## 4. Research-ul pentru al doilea canal (măsurat pe YouTube, 30 nov și 6 dec 2026)
@@ -104,7 +105,13 @@ Copii eșuate: VisiFact (0,8k–7k pe video), The Smart Bro 2,6k, Say it clearly
 3. **„Every Level of X” — curiozități întunecate** (iad, inteligență, bogăție, dark web): cerere mare, dominat de Paint Explainer.
 4. **„How it works”** (ideea inițială: calculator cuantic, mașină, avion): Exploded Works face asta în 3D (15,7k abonați, 19 videouri, 2,61M); în 2D nu am măsurat cererea.
 
-## 5. Vocea Whyforia (de stabilit)
+## 5. Vocea Whyforia (aleasă: B, 7 dec 2026)
+
+- **Vocea finală „Whyforia Narrator v1”** = candidata B din run 4: bază `Cillian_en-Irish_M_1`, `accents_en.british` 1.5, `texture.deep` 2, `identity.age` 0.6, `room.clean` 4, `emotions.serene` 4, `delivery.tempo` 3 (Pace maxim); ~2,8 cuvinte/s (~170/min). Fișierul-sursă: `voices/whyforia_narrator_v1.json`.
+- **Cum se generează** (gratuit, CPU, Actions): `tts-lines.yml` → `scripts/tts_lines.py <lines.json> <out> voices/whyforia_narrator_v1.json`, cu acțiunea comună `.github/actions/zonos-setup` (Python 3.12, `zonos3-cli` + `spk-encoder-cli` compilate din `Zyphra/ZONOS3-Mini@77a3baf`, modelele GGUF în cache). Fiecare replică e verificată (durată, transcriere, fără vorbit peste text) și refăcută cu alt seed (3 încercări); raport în `report.md`. **Diferență față de Thomas:** producția folosește direct presetul (amprenta de bază + controale), nu doar o amprentă clonată, pentru că Calm și Pace sunt controale „ascunse” pe care o amprentă nu le poartă. Amprenta clonată din referință (`whyforia_narrator_v1_clone_embedding.npy`) e păstrată ca rezervă.
+- `scripts/tts_lines.py` vechi (pachetul `ZONOS3-Mini-hf`, fără controale) a fost înlocuit.
+
+### Istoricul alegerii
 
 - Unealta: **Zyphra ZONOS3-Mini** (Apache-2.0), Voice Studio din Space-ul `huggingface.co/spaces/Zyphra/ZONOS3-Mini` (direct: `zyphra-zonos3-mini.hf.space`). În Voice Studio: **oprește „Auto”** (altfel randează și consumă cotă la fiecare mișcare de slider); sliderele au scări diferite; pentru un accent, pornește de la o voce de bază cu acel accent.
 - Candidate respinse (prea vesele): `siphon-core/voices/explainer/` — `v1_wyatt_warm.wav` (Wyatt en American M 1), `v2_jett_young.wav`, `v3_savannah_warm.wav`, cu setările în `README.md` de acolo.
@@ -322,4 +329,5 @@ Excluse: FLUX.1-dev, Qwen-Image-2.1, MiniMax-H3-Image, NanoAvatar, Fish Audio, H
 | 2026-12-07 | Pornim canalul. Organizația GitHub `whyforia` cu `whyforia-core` și `whyforia-ep001`; aplicația Claude instalată |
 | 2026-12-07 | Document de predare scris (acest fișier) |
 | 2026-12-07 | Vocea: accent **britanic** (nu american), bărbat matur, calm, diferit de Thomas; unealta în curs de ales (recomandare: ZONOS3-Mini, Voice Studio în browser prin WebGPU) |
+| 2026-12-07 | Vocea aleasă: **B** (Cillian + England 1.5 + deep 2 + vârstă +0,6 + studio + Calm + Pace maxim), generată gratuit pe CPU cu CLI-ul oficial ZONOS3 (`voices/whyforia_narrator_v1.json`) |
 | 2026-12-07 | `whyforia-core` populat din `siphon-ep010` + `siphon-core` (secțiunea 12); motor fără marca Siphon, variabile `WHY_*`; workflow-uri cu episodul ca parametru |
