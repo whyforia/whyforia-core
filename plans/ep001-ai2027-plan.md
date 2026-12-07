@@ -34,6 +34,7 @@ Regula proprietarului (7 dec 2026, 23:51): ce discutăm și nu are obiecții = a
   - Oameni: siluete înalte și subțiri, fețe minimale (ochi + sprâncene), haine geometrice — CEO-ul fictiv OpenBrain, cercetătoarea-informator, un politician, un om obișnuit.
   - Lumea: clădirile OpenBrain / DeepCent ca forme simple, impunătoare; datacentere care cresc ca o pădure.
   - Paletă: bleumarin, gri-rece, un singur accent (verde electric sau roșu de alarmă) care marchează AI-ul și se extinde pe ecran.
+- **Personajele se mișcă în fiecare cadru, fără excepție** (proprietarul, 7 dec 2026, 23:57): mereu fac ceva — clipesc, respiră, gesticulează, merg, se uită în jur, reacționează. Strat de mișcare continuă de bază pe toți (respirație, clipit la 2–5 s neregulat, privirea care se mută, legănare ușoară) + o acțiune principală pe scenă. AI-urile au echivalentul lor: ochiul luminos pulsează și urmărește, formele se rotesc / se multiplică / se pliază. Garda automată: niciun personaj nemișcat peste ~0,5 s (verificare pe cadre succesive).
 - Desenate în cod (ale noastre). **Planșa cu personajele se arată proprietarului spre aprobare înainte de producție.**
 
 ## Surse / drepturi
