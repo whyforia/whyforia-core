@@ -337,5 +337,6 @@ Excluse: FLUX.1-dev, Qwen-Image-2.1, MiniMax-H3-Image, NanoAvatar, Fish Audio, H
 | 2026-12-08 | Titlul ep. 001 ales: „AI 2027: The Prediction They Couldn't Take Back”; thumbnail-ul cu calendar + ochi respins, idei noi în discuție |
 | 2026-12-07 | Fără mascotă: fiecare episod are personajele lui. Ep. 001 planificat pe AI 2027 (`plans/ep001-ai2027-plan.md`), nepornit |
 | 2026-12-08 | Canalul YouTube Whyforia creat de Claude (@whyforia, `UCgdApVzQvy1oKNw61mcGtkw`), cu brandul din `whyforia-ep001/brand/out`. Ep. 001 randat (`ep001-render-6`), verificat cadru cu cadru; 3 thumbnail-uri trimise proprietarului |
+| 2026-12-08 | **Ep. 001 publicat:** „AI 2027: The Prediction They Couldn't Take Back”, https://youtu.be/p0fLOJFuXpw, thumbnail F, 14 limbi; canalul verificat prin telefon (intermediate features) |
 | 2026-12-07 | Opțiunea 5 de direcție: „Predicții verificate”; candidat de subiect mare: AI 2027 |
 | 2026-12-07 | `whyforia-core` populat din `siphon-ep010` + `siphon-core` (secțiunea 12); motor fără marca Siphon, variabile `WHY_*`; workflow-uri cu episodul ca parametru |
