@@ -40,7 +40,20 @@
   thumbnail-ul; rezultatul la început; un gol mic de informație per secțiune, închis mereu; relansare la 60–90 s;
   „dar / așa că” între scene; finalul revine la prima imagine; zero promisiuni neplătite.
 - Expresia căutată e rostită în primele 30 s.
+- **Scenariul primește cel mai mult timp din episod (regulă, 8 dec 2026).** Imaginea și vocea sunt ieftine la noi;
+  subiectul și textul decid dacă videoul prinde. Minimum: un prim draft, apoi cel puțin două rescrieri complete
+  (una pentru claritate și ritm, una pentru retenție), fiecare afirmație reverificată pe fișa de fapte. Nu se trece
+  la voce în aceeași trecere în care s-a scris primul draft.
 - Verificare: LanguageTool (`lt-check.yml`, `lang=en-US`) pe replici. Scriptul **nu așteaptă aprobarea proprietarului**.
+
+### 3b. Schița vizuală (înainte de orice cod de scenă)
+
+- `plans/epNNN-visual.md`: pentru fiecare idee din script, **o metaforă vizuală** care explică ideea (nu „personaj +
+  etichetă” care ilustrează fraza), plus trecerea către ideea următoare.
+- Tot aici se aleg **5–10 scene-cheie** (deschiderea, vârful, finalul și momentele pe care se sprijină titlul și
+  thumbnail-ul). Ele primesc vizibil mai multă muncă decât restul: mai multe straturi, animație proprie, mai multe
+  runde de verificare pe cadre. Restul scenelor pot fi simple.
+- Scenele se scriu după această schiță, nu direct din script.
 
 ## 4. Vocea (CPU)
 
@@ -58,6 +71,10 @@
 - Master -14 LUFS, vârf ≤ -1,5 dBTP. Muzica doar în deschidere și în momentele-cheie, nu fundal continuu; intră lin
   (~3 s) și iese lin (~4–5 s), niciodată tăiată; sub explicații la ~-17 dB. Piesa de explicații: `curious_pluck`
   (`sound/heist_tracks.py`). Semnătura sonoră Whyforia e de făcut (nu se folosesc piesele-semnătură ale canalului-frate).
+- **Muzica se plasează după ce imaginea e gata (regulă, 8 dec 2026):** momentele de muzică se aleg pe videoul montat,
+  pe scenele-cheie din schița vizuală; puține, scurte, discrete, niciodată două piese deodată (verificare automată
+  că nu se suprapun). Dacă mixul s-a făcut înainte de grafică pentru cronologie, planul muzicii se revizuiește după
+  montaj și se pune cu remux, fără re-randare.
 - `asr-mix.yml` pe mixul final, tot cu două modele.
 
 ## 6. Grafica (CPU)
@@ -65,6 +82,7 @@
 - `graphics/motion/scenes_epNNN*.py` (scene = funcții `(ctx, t, d)`, desenate cu `toon.py`) + `epNNN.py` (montajul pe
   cronologie, cu `check()`: oprește randarea la scene sub 1 s, goluri, suprapuneri, design-uri repetate).
   Model complet: `graphics/motion/_model_ep010/`.
+- Scenele urmează schița vizuală (3b): o metaforă pe idee; scenele-cheie lucrate cel mai atent.
 - Reguli obligatorii (CLAUDE.md, secțiunea 6): orice obiect care se deplasează are fața în sensul mișcării; nimic
   static peste 1 s; fundalurile se mișcă mereu; subtitrările de pe ecran și eticheta de sursă stau în afara mișcării
   de cameră; fiecare scenă e unică; cartonul apare exact pe cuvintele lui și stă cât se vorbește despre el;
