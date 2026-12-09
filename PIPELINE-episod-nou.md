@@ -35,6 +35,10 @@
   3. Un video viral vechi nu dovedește cerere actuală; contează ce se întâmplă acum.
   Exemplu (Siphon Files, Malone Lam): videouri de 5M, 3M, 2M, dar creșteau cu zeci de vizualizări în câteva ore, iar cele
   noi ale canalelor mici rămâneau la 1–3k → respins înainte de producție.
+- **Ambalajul înainte de script** (`research/youtube-growth-advice-2026-12.md`, 9 dec 2026): în `research/epNNN-topic.md`
+  intră 10–30 de titluri, 2–3 schițe de thumbnail din cod verificate la mărimea de telefon și cele 5 filtre de idee
+  (fideli + ocazionali + noi; ușor de pus în thumbnail; nou; combină formate virale; entuziasm când îl povestești).
+  Fără un thumbnail clar, subiectul cade.
 - Subiectul îl alege Claude din research; proprietarul primește rezumatul. Direcția canalului e decizia lui (CLAUDE.md, 4.5).
 
 ## 2. Fișa de fapte
