@@ -38,7 +38,8 @@
 - **Ambalajul înainte de script** (`research/youtube-growth-advice-2026-12.md`, 9 dec 2026): în `research/epNNN-topic.md`
   intră 10–30 de titluri, 2–3 schițe de thumbnail din cod verificate la mărimea de telefon și cele 5 filtre de idee
   (fideli + ocazionali + noi; ușor de pus în thumbnail; nou; combină formate virale; entuziasm când îl povestești).
-  Fără un thumbnail clar, subiectul cade.
+  Fără un thumbnail clar, subiectul cade. **Titlul final și thumbnail-ul ales (plus variantele pentru testul A/B) se
+  stabilesc împreună, înainte de script** (proprietarul, 9 dec 2026); scriptul se scrie ca să îndeplinească exact promisiunea lor.
 - Subiectul îl alege Claude din research; proprietarul primește rezumatul. Direcția canalului e decizia lui (CLAUDE.md, 4.5).
 
 ## 2. Fișa de fapte
