@@ -23,6 +23,18 @@
 - Pragul: subiectul intră în finală doar dacă 2–3 videouri de la canale diferite au peste 200k vizualizări pe el.
 - Prima pagină pentru fiecare expresie se încadrează ca *blocată* (doar canale mari), *fără volum* sau *câștigabilă*
   (canale mici cu vizualizări mari). Subiecte de masă, nu de nișă. Fără teme cu stare negativă și fără miză.
+- **Interes recent (obligatoriu, proprietarul, 9 dec 2026):** pe lângă cererea totală, subiectul intră în finală doar dacă
+  e viu ACUM. Măsurat din Chrome (`ytInitialData` pe pagina de căutare) și trecut în `research/epNNN-topic.md`:
+  1. **Viteza:** vizualizările videourilor mari pe temă se citesc de două ori, la câteva ore distanță (sau la o zi);
+     ora și cifrele ambelor citiri intră în fișier. Dacă cresc doar cu zeci de vizualizări, tema e stinsă,
+     oricât de mari ar fi totalurile.
+  2. **Videourile din ultimele ~3 luni** pe aceeași temă/format: câte sunt și cât au strâns, separat pentru canale mari
+     și canale mici/noi. Tema trece doar dacă și cele recente strâng: cel puțin un video recent peste ~100k, iar
+     canalele mici/noi recente cu mii, nu zeci-sute. Dacă doar canalele deja mari mai prind și cele mici rămân la 1–3k,
+     tema pică pentru noi.
+  3. Un video viral vechi nu dovedește cerere actuală; contează ce se întâmplă acum.
+  Exemplu (Siphon Files, Malone Lam): videouri de 5M, 3M, 2M, dar creșteau cu zeci de vizualizări în câteva ore, iar cele
+  noi ale canalelor mici rămâneau la 1–3k → respins înainte de producție.
 - Subiectul îl alege Claude din research; proprietarul primește rezumatul. Direcția canalului e decizia lui (CLAUDE.md, 4.5).
 
 ## 2. Fișa de fapte
