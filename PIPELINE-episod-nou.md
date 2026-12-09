@@ -130,7 +130,18 @@
    nu lasă să se vadă margini nedesenate; personajele nu stau suprapuse fața peste față.
 7. **Niciun ecran gol** (telefoane, laptopuri): conținut în mișcare (`feed_phone`, `chat_phone`, `swipe_phone`).
 8. Toate personajele au gură (`mouth=` diferit de `none`).
-9. Înainte de randare: `scripts/audit_frames.py <dir> scenes_epNNN <listă>` (text/carton peste fețe, capete tăiate,
+9. **Coatele se îndoaie doar în față** (proprietarul, 10 dec 2026): antebrațul nu trece niciodată de linia
+   brațului întins spre spate („mână ruptă de la cot”), la nicio poză (shrug, wave, arms_up, balance). În kit:
+   `_arm` limitează cotul la 0..2,7 rad; o poză nouă se verifică vizual din față și din profil, cu personajul
+   întors în ambele direcții.
+10. **Fiecare tăietură = un desen nou** (proprietarul, 10 dec 2026): „maximum 5 s pe scenă” înseamnă și grafic,
+   nu doar ca timp. O replică mai lungă decât un cadru primește al doilea (al treilea) desen propriu, cu altă
+   compoziție și alt conținut; **interzis** același desen reluat cu zoom, cu altă încadrare sau cu camera mutată.
+   Montajul (`epNNN.check()`) oprește randarea la orice „reframe”. Scenariul și planul vizual se gândesc de la
+   început cu câte o imagine la fiecare ~4 s de voce (inclusiv pauza de după replică).
+11. Textele, cartoanele și baloanele nu acoperă capetele nici în timpul mersului (verifică poziția capului la
+   început, mijloc și sfârșit, după zoom); `audit_frames.py` verifică text, cartoane și baloane.
+12. Înainte de randare: `scripts/audit_frames.py <dir> scenes_epNNN <listă>` (text/carton peste fețe, capete tăiate,
    margini goale) + testul pe toate cadrele (nicio excepție) + foi de contact la 0,6 din fiecare desen, verificate
    vizual pentru: picioare, mâini și recuzită, fețe acoperite, ecrane goale.
 
