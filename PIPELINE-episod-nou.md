@@ -92,13 +92,38 @@
 - În sesiunea Claude nu există pycairo: structura se testează cu un modul `cairo.py` fals (`PYTHONPATH=/tmp/fake`,
   `python3 epNNN.py <timeline> --list`), iar imaginea reală doar prin workflow, cu `stills`.
 - LanguageTool și pe textele de pe ecran (`lt-check.yml`, cu fișierele de scene).
+- Kitul curent pentru personaje: `kit02.py` din `whyforia-ep002` (personaje cu gură, mers legat de sol, recuzită în
+  mână). Se copiază de acolo în episodul nou.
+
+### 6b. Mișcare, recuzită, încadrare (obligatorii, după feedbackul proprietarului din 9 dec 2026)
+
+1. **Picioarele nu alunecă niciodată.** Mersul și alergatul sunt conduse de distanța parcursă pe sol, nu de ceas:
+   `walk()` sau `draw(..., stride=distanța_parcursă, cycle=gait_cycle(...))`. Un `walk`/`run` fără `stride` oprește
+   randarea (eroare în kit). Cine merge pe loc nu stă în acțiunea „walk”; cine stă pe loc nu se deplasează (nici
+   „idle” care alunecă). Dacă personajul trebuie să alerge mult într-un cadru scurt, camera aleargă cu el și
+   **solul se mișcă** (dungi, linii, obiecte), iar pasul se calculează față de sol.
+2. Viteza și pasul se potrivesc: pași mici la viteză mică (cadență 1,2–1,9 pe secundă la mers, 2–2,8 la alergat),
+   nu pași mari „în reluare”, nici mărunțiș rapid.
+3. **Recuzita stă în mână**: se desenează din poziția mâinii (proprietăți ale personajului: `prop=`, inclusiv
+   `("dumbbell", culoare, text)`), niciodată ca obiect separat care „imită” mișcarea mâinii.
+4. **Nimic peste fețe**: etichete, bule de vorbire, cartoane, cifre, contoare, semne, cuvinte care zboară — toate
+   ocolesc capul personajelor, pe toată durata scenei și după zoom-ul camerei. Bula stă lângă cap, cu coada spre gură.
+5. **Textul încape în chenarul lui** (lățimea măsurată la cea mai lungă valoare a unui contor).
+6. **Încadrare**: capetele nu sunt tăiate de marginea cadrului (în afara unui insert voit pe mâini/obiect); zoom-ul
+   nu lasă să se vadă margini nedesenate; personajele nu stau suprapuse fața peste față.
+7. **Niciun ecran gol** (telefoane, laptopuri): conținut în mișcare (`feed_phone`, `chat_phone`, `swipe_phone`).
+8. Toate personajele au gură (`mouth=` diferit de `none`).
+9. Înainte de randare: `scripts/audit_frames.py <dir> scenes_epNNN <listă>` (text/carton peste fețe, capete tăiate,
+   margini goale) + testul pe toate cadrele (nicio excepție) + foi de contact la 0,6 din fiecare desen, verificate
+   vizual pentru: picioare, mâini și recuzită, fețe acoperite, ecrane goale.
 
 ## 7. Randare și verificare
 
 - `render-episode.yml`: `ep=epNNN`, `scale=1` → 1080p + previzualizare 720p în Release `epNNN-render-N`;
   `stills="10 95 300"` → doar cadre pe `renders:stills/`. Task lung: se pornește, se răspunde imediat, se verifică mai târziu.
 - Verificare pe cadre, scenă cu scenă, cu corecturi în buclă fără aprobare: fără flash-uri sub 1 s, repetări, texte
-  tăiate, glife lipsă, ecrane goale, obiecte care merg cu spatele.
+  tăiate, glife lipsă, ecrane goale, obiecte care merg cu spatele, picioare care alunecă, recuzită desprinsă de mână,
+  text sau obiecte peste fețe, capete tăiate (lista completă: 6b).
 - După orice schimbare în `engine.py` / `toon.py` din core: `model-stills.yml`.
 
 ## 8. Pachetul de publicare
