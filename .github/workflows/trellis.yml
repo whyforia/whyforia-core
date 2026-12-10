@@ -27,7 +27,7 @@ jobs:
       - run: pip install -q gradio_client
       - name: Call
         env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN || secrets.HF_WRITE_TOKEN }}
           TRELLIS_STEPS: ${{ inputs.calls }}
         run: |
           if [ -z "$HF_TOKEN" ]; then echo "NO HF_TOKEN secret on this repo"; exit 1; fi
