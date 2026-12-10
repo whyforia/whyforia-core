@@ -63,7 +63,7 @@ def toon_mat(name, stops, band=None, band_col=None, band_scale=6.0):
         wave = nt.nodes.new("ShaderNodeTexWave")
         wave.wave_type = "BANDS"; wave.bands_direction = "Z"
         wave.inputs["Scale"].default_value = band_scale
-        wave.inputs["Distortion"].default_value = 2.0
+        wave.inputs["Distortion"].default_value = 0.8
         wave.inputs["Detail"].default_value = 1.0
         nt.links.new(tc.outputs["Object"], wave.inputs["Vector"])
         r2 = nt.nodes.new("ShaderNodeValToRGB"); r2.color_ramp.interpolation = "CONSTANT"
@@ -134,7 +134,7 @@ for i in range(260):
     depth = random.choice((-30, -45, -70))
     x = random.uniform(-1.1, 1.1) * abs(depth) * 0.9
     z = random.uniform(-0.65, 0.65) * abs(depth) * 0.9
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=random.uniform(0.03, 0.09) * abs(depth) / 30,
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=random.uniform(0.05, 0.13) * abs(depth) / 30,
                                           location=(x, depth, z))
     s = bpy.context.object; s.data.materials.append(random.choice(star_mats))
     # twinkle: tiny scale pulses at random phases
@@ -145,7 +145,7 @@ for i in range(260):
 
 # ---------------------------------------------------------------- planet (orange gas giant with belts)
 planet_mat = toon_mat("planet", [(0.0, "#5A2A4E"), (0.42, "#A9445A"), (0.52, "#E8744F"), (0.70, "#F6A55A"), (0.86, "#FFD48A")],
-                      band=True, band_col=hexc("#D9B8C8"), band_scale=3.2)
+                      band=True, band_col=hexc("#D9B8C8"), band_scale=1.4)
 planet = sphere("Planet", 2.2, (0, 0, 0), planet_mat)
 planet.rotation_euler = (math.radians(12), 0, 0)
 planet.keyframe_insert("rotation_euler", frame=1)
@@ -154,18 +154,20 @@ planet.keyframe_insert("rotation_euler", frame=300)
 
 glow = sphere("Atmosphere", 2.42, (0, 0, 0), glow_mat("atmo", "#FFB27A", 2.2, 1.6), seg=64)
 
-# ring: a flat disc (torus squashed) with two flat bands, tilted
-ring_mat = toon_mat("ring", [(0.0, "#7A4A73"), (0.45, "#C98AA8"), (0.6, "#F3C6D3")])
-bpy.ops.mesh.primitive_torus_add(major_radius=3.6, minor_radius=0.55, major_segments=128, minor_segments=24,
-                                 location=(0, 0, 0))
-ring = bpy.context.object; ring.name = "Ring"; ring.scale = (1, 1, 0.04)
-ring.rotation_euler = (math.radians(74), math.radians(-14), 0)
-ring.data.materials.append(ring_mat)
-bpy.ops.object.shade_smooth()
+# rings: two thin flat bands of different colours, tilted ~16 deg towards the camera (seen almost edge-on)
+TILT = (math.radians(16), math.radians(-12), 0)
+for i, (rad, w, c) in enumerate(((3.25, 0.30, ("#7A4A73", "#C98AA8", "#F3C6D3")), (3.95, 0.22, ("#5B4A86", "#9A8AD0", "#D9D0FF")))):
+    m = toon_mat(f"ring{i}", [(0.0, c[0]), (0.40, c[1]), (0.62, c[2])])
+    bpy.ops.mesh.primitive_torus_add(major_radius=rad, minor_radius=w, major_segments=160, minor_segments=16,
+                                     location=(0, 0, 0))
+    r = bpy.context.object; r.name = f"Ring{i}"; r.scale = (1, 1, 0.05)
+    r.rotation_euler = TILT
+    r.data.materials.append(m)
+    bpy.ops.object.shade_smooth()
 
 # ---------------------------------------------------------------- moon on an orbit (empty parent rotates)
 bpy.ops.object.empty_add(location=(0, 0, 0)); orbit = bpy.context.object; orbit.name = "Orbit"
-orbit.rotation_euler = (math.radians(70), math.radians(-14), 0)
+orbit.rotation_euler = (math.radians(24), math.radians(-12), 0)
 moon = sphere("Moon", 0.38, (5.0, 0, 0), toon_mat("moon", [(0.0, "#2E3A6E"), (0.45, "#6C7FC4"), (0.62, "#B8C6F0"), (0.85, "#EEF2FF")]), seg=48)
 moon.parent = orbit
 orbit.keyframe_insert("rotation_euler", frame=1)
@@ -176,18 +178,18 @@ orbit.keyframe_insert("rotation_euler", frame=300)
 sat_body = toon_mat("sat", [(0.0, "#3B3F63"), (0.5, "#C9CED9"), (0.8, "#FFFFFF")])
 panel = toon_mat("panel", [(0.0, "#1C2A63"), (0.5, "#3A86FF"), (0.8, "#8EC5FF")])
 bpy.ops.object.empty_add(location=(0, 0, 0)); sat = bpy.context.object; sat.name = "Satellite"
-bpy.ops.mesh.primitive_cube_add(size=0.22); b = bpy.context.object; b.data.materials.append(sat_body); b.parent = sat
+bpy.ops.mesh.primitive_cube_add(size=0.5); b = bpy.context.object; b.data.materials.append(sat_body); b.parent = sat
 for sx in (-1, 1):
     bpy.ops.mesh.primitive_cube_add(size=1); p = bpy.context.object
-    p.scale = (0.32, 0.01, 0.12); p.location = (sx * 0.3, 0, 0); p.data.materials.append(panel); p.parent = sat
-sat.location = (-6.5, 3.5, 1.9); sat.keyframe_insert("location", frame=1)
-sat.location = (6.5, 3.5, 2.6); sat.keyframe_insert("location", frame=300)
+    p.scale = (0.75, 0.02, 0.28); p.location = (sx * 0.68, 0, 0); p.data.materials.append(panel); p.parent = sat
+sat.location = (-7.5, 4.5, 3.0); sat.keyframe_insert("location", frame=1)
+sat.location = (7.5, 4.5, 3.6); sat.keyframe_insert("location", frame=300)
 sat.rotation_euler = (0.3, 0.2, 0); sat.keyframe_insert("rotation_euler", frame=1)
 sat.rotation_euler = (0.3, 0.2, 3.0); sat.keyframe_insert("rotation_euler", frame=300)
 
 # ---------------------------------------------------------------- camera: slow push-in with a gentle drift
 bpy.ops.object.camera_add(location=(1.2, 13.5, 1.4)); cam = bpy.context.object
-cam.data.lens = 50
+cam.data.lens = 38
 sc.camera = cam
 tgt = bpy.data.objects.new("Target", None); sc.collection.objects.link(tgt); tgt.location = (0.6, 0, 0.1)
 con = cam.constraints.new("TRACK_TO"); con.target = tgt; con.track_axis = "TRACK_NEGATIVE_Z"; con.up_axis = "UP_Y"
