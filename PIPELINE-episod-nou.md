@@ -42,6 +42,11 @@
   stabilesc împreună, înainte de script** (proprietarul, 9 dec 2026); scriptul se scrie ca să îndeplinească exact promisiunea lor.
 - Subiectul îl alege Claude din research; proprietarul primește rezumatul. Direcția canalului e decizia lui (CLAUDE.md, 4.5).
 
+**Ancora canalului (10 dec 2026, din YouTube Insider „Variety content”):** subiectul intră sub fraza-misiune
+„Whyforia explains the real *why* behind what your generation gets blamed for — and the future it's walking into. With data, not blame.”
+În `research/epNNN-topic.md` se trec și: **testul „100 de canale”** (ar putea exista videoul pe alte 100 de canale? ce e doar al nostru?)
+și, când canalul are date, ce arată fila **Audience** din Studio („ce mai urmărește publicul tău”).
+
 ## 2. Fișa de fapte
 
 - `research/epNNN-facts.md`, cu surse numerotate S1…Sn, doar surse primare sau de referință.
@@ -62,6 +67,10 @@
   (una pentru claritate și ritm, una pentru retenție), fiecare afirmație reverificată pe fișa de fapte. Nu se trece
   la voce în aceeași trecere în care s-a scris primul draft.
 - Verificare: LanguageTool (`lt-check.yml`, `lang=en-US`) pe replici. Scriptul **nu așteaptă aprobarea proprietarului**.
+
+**Formula scriptului (10 dec 2026):** teză (mitul) → dovadă → dovadă → dovadă → răsturnare („the part nobody tells you”)
+→ concluzie care revine la prima imagine. Seria Gen Z: titlu „Why Gen Z… (It's Not X)”, personaje fixe **Dan și Maya**.
+**Un singur experiment pe episod** (de ex. doar thumbnail-ul în A/B), cu metrica fixată dinainte (CTR la 48 h).
 
 ### 3b. Schița vizuală (înainte de orice cod de scenă)
 
