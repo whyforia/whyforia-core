@@ -7,7 +7,7 @@ import bpy, math, os, random
 from mathutils import Vector
 
 FPS, SECONDS = 30, 10
-LIGHT = Vector((-0.55, 0.35, 0.75)).normalized()   # direction the "sun" comes from
+LIGHT = Vector((-0.35, 0.8, 0.5)).normalized()   # direction the "sun" comes from
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -118,7 +118,7 @@ def sphere(name, r, loc, mat, seg=96):
 
 
 
-LIGHT_V = LIGHT
+
 # ---------------------------------------------------------------- world: dusk sky gradient
 w = bpy.data.worlds.new("W"); sc.world = w; w.use_nodes = True
 nt = w.node_tree; nt.nodes.clear()
@@ -158,10 +158,10 @@ def mesh_obj(op, name, mat, **kw):
 def puppet(name, x, skin, shirt, pants, hair, pony=False, facing_x=1):
     """Round, friendly 3D puppet: pill body, big head, oval eyes, mouth, stubby arms on shoulder pivots."""
     root = bpy.data.objects.new(name, None); sc.collection.objects.link(root); root.location = (x, 0, 0)
-    m_skin = toon_mat(name + "_skin", [(0.0, skin[0]), (0.45, skin[1]), (0.66, skin[2])])
-    m_shirt = toon_mat(name + "_shirt", [(0.0, shirt[0]), (0.45, shirt[1]), (0.66, shirt[2])])
-    m_pants = toon_mat(name + "_pants", [(0.0, pants[0]), (0.45, pants[1]), (0.66, pants[2])])
-    m_hair = toon_mat(name + "_hair", [(0.0, hair[0]), (0.45, hair[1]), (0.66, hair[2])])
+    m_skin = toon_mat(name + "_skin", [(0.0, skin[0]), (0.32, skin[1]), (0.7, skin[2])])
+    m_shirt = toon_mat(name + "_shirt", [(0.0, shirt[0]), (0.32, shirt[1]), (0.7, shirt[2])])
+    m_pants = toon_mat(name + "_pants", [(0.0, pants[0]), (0.32, pants[1]), (0.7, pants[2])])
+    m_hair = toon_mat(name + "_hair", [(0.0, hair[0]), (0.32, hair[1]), (0.7, hair[2])])
     white, black = flat_mat(name + "_w", "#FFFFFF"), flat_mat(name + "_k", "#1B1A2E")
     parts = {}
     # legs
@@ -187,11 +187,11 @@ def puppet(name, x, skin, shirt, pants, hair, pony=False, facing_x=1):
     mouth = mesh_obj(bpy.ops.mesh.primitive_uv_sphere_add, f"{name}_mouth", black, radius=0.09, location=(0, 0.42, 0.24), segments=24, ring_count=12)
     mouth.scale = (1.3, 0.35, 0.35); mouth.parent = neck
     # hair: a cap over the top/back of the head, plus a ponytail for Maya (hair visible, nothing on her head)
-    cap = mesh_obj(bpy.ops.mesh.primitive_uv_sphere_add, f"{name}_hair", m_hair, radius=0.49, location=(0, -0.06, 0.52), segments=48, ring_count=24)
-    cap.scale = (1.0, 0.98, 0.8); cap.parent = neck
+    cap = mesh_obj(bpy.ops.mesh.primitive_uv_sphere_add, f"{name}_hair", m_hair, radius=0.49, location=(0, -0.09, 0.58), segments=64, ring_count=32)
+    cap.scale = (1.0, 0.96, 0.72); cap.parent = neck
     if pony:
-        pt = mesh_obj(bpy.ops.mesh.primitive_uv_sphere_add, f"{name}_pony", m_hair, radius=0.2, location=(0, -0.5, 0.42), segments=32, ring_count=16)
-        pt.scale = (0.8, 0.9, 1.8); pt.rotation_euler = (math.radians(-25), 0, 0); pt.parent = neck
+        pt = mesh_obj(bpy.ops.mesh.primitive_uv_sphere_add, f"{name}_pony", m_hair, radius=0.22, location=(0.18, -0.52, 0.45), segments=32, ring_count=16)
+        pt.scale = (0.8, 0.9, 2.0); pt.rotation_euler = (math.radians(-25), 0, 0); pt.parent = neck
         parts["pony"] = pt
     # arms on shoulder pivots
     arms = {}
@@ -202,7 +202,7 @@ def puppet(name, x, skin, shirt, pants, hair, pony=False, facing_x=1):
         a.parent = sh
         hand = mesh_obj(bpy.ops.mesh.primitive_uv_sphere_add, f"{name}_hand{s}", m_skin, radius=0.11, location=(0, 0, -0.58), segments=16, ring_count=8)
         hand.parent = sh
-        sh.rotation_euler = (0, s * math.radians(12), 0)
+        sh.rotation_euler = (0, -s * math.radians(12), 0)
         arms[s] = sh
     parts.update(root=root, neck=neck, eyes=eyes, mouth=mouth, arms=arms, body=b)
     return parts
@@ -232,8 +232,12 @@ for P, ph in ((DAN, 0), (MAYA, 9)):
             z0 = ob.scale[2]
             key(ob, "scale", bf - 2, z0, 2); key(ob, "scale", bf, z0 * 0.08, 2); key(ob, "scale", bf + 3, z0, 2)
 
+for P, ph in ((DAN, 0), (MAYA, 20)):
+    for f in range(1, 301, 30):
+        key(P["root"], "rotation_euler", f, math.radians(3 * math.sin((f + ph) / 30 * math.pi)), 1)
+
 # heads turn towards each other, then to camera
-for P, s in ((DAN, -1), (MAYA, 1)):
+for P, s in ((DAN, 1), (MAYA, -1)):
     key(P["neck"], "rotation_euler", 1, 0.0, 2)
     key(P["neck"], "rotation_euler", 45, s * math.radians(28), 2)
     key(P["neck"], "rotation_euler", 200, s * math.radians(28), 2)
@@ -241,11 +245,11 @@ for P, s in ((DAN, -1), (MAYA, 1)):
 
 # Dan waves (right arm up, wrist waggle), Maya talks (mouth open/close) and nods
 arm = DAN["arms"][-1]
-key(arm, "rotation_euler", 1, math.radians(-12), 1)
-key(arm, "rotation_euler", 20, math.radians(-150), 1)
+key(arm, "rotation_euler", 1, math.radians(12), 1)
+key(arm, "rotation_euler", 20, math.radians(150), 1)
 for i, f in enumerate(range(24, 100, 8)):
-    key(arm, "rotation_euler", f, math.radians(-150 + (18 if i % 2 else -18)), 1)
-key(arm, "rotation_euler", 110, math.radians(-12), 1)
+    key(arm, "rotation_euler", f, math.radians(150 + (18 if i % 2 else -18)), 1)
+key(arm, "rotation_euler", 110, math.radians(12), 1)
 m = MAYA["mouth"]
 for i, f in enumerate(range(110, 200, 5)):
     key(m, "scale", f, 0.35 + (0.6 if i % 2 else 0.0), 2)
@@ -258,11 +262,12 @@ if "pony" in MAYA:
 # both wave at the end
 for P in (DAN, MAYA):
     a = P["arms"][1 if P is MAYA else -1]
-    key(a, "rotation_euler", 235, math.radians(12 if P is MAYA else -12), 1)
-    key(a, "rotation_euler", 255, math.radians(150 if P is MAYA else -150), 1)
+    sg = 1 if P is DAN else -1          # outward = -s * angle (s = -1 for Dan's arm, +1 for Maya's)
+    key(a, "rotation_euler", 235, math.radians(12 * sg), 1)
+    key(a, "rotation_euler", 255, math.radians(150 * sg), 1)
     for i, f in enumerate(range(260, 301, 8)):
         v = 150 + (18 if i % 2 else -18)
-        key(a, "rotation_euler", f, math.radians(v if P is MAYA else -v), 1)
+        key(a, "rotation_euler", f, math.radians(v * sg), 1)
     key(P["mouth"], "scale", 240, 0.35, 2); key(P["mouth"], "scale", 250, 0.9, 2)
 
 # ---------------------------------------------------------------- camera: slow orbit around the pair
