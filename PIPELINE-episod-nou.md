@@ -198,3 +198,5 @@ tăioasă (3–7 cuvinte, afirmație cu emoție, „You”) pentru testul A/B; e
 - `CLAUDE.md` (al episodului și, pentru decizii generale, cel din core) la zi, commit + push.
 - Ce se întreabă: direcția, vocea, titlul și thumbnail-ul final, 4K, orice cost. Restul merge cap-coadă fără aprobări.
 - Nimic care consumă cotă sau bani (Hugging Face ZeroGPU, Kaggle GPU, servicii plătite) fără „da” dat înainte.
+
+**Ecran de final (obligatoriu, 10 dec 2026):** la fiecare upload, ultimele 20 s au elementul de abonare la canal + un video recomandat (sau playlistul seriei). Verificare după salvare pe pagina publică: `ytInitialPlayerResponse.endscreen` are un element CHANNEL și unul VIDEO.
