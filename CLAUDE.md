@@ -55,6 +55,8 @@ Al doilea canal YouTube al proprietarului, **separat complet de Siphon Files**: 
 
 ## 3. Ce urmează (în ordine)
 
+> **⚠️ Ep. 004 („Why Gen Z Isn't Having Kids”) e gata, dar NEURCAT** (4K: `whyforia-ep004` Release `ep004-render-3`, pachetul în `episodes/publish/`). **De fiecare dată când proprietarul propune un video nou, îi amintești că ep. 004 trebuie urcat** (cererea lui, 10 dec 2026, 21:55).
+
 1. **Două decizii de la proprietar** (singurele lucruri de întrebat):
    - **direcția de pornire** (secțiunea 4.5): „Your Life as Every Rank/Level of X” cu personaj animat (recomandarea din research) sau „Every X Explained” pe minte și curiozități (cererea cea mai mare, cel mai aglomerat) sau „How it works” (ideea lui inițială);
    - ~~vocea naratorului~~ ✅ aleasă 7 dec 2026: **B** (secțiunea 5).
