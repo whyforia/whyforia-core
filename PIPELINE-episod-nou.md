@@ -72,6 +72,11 @@
 → concluzie care revine la prima imagine. Seria Gen Z: titlu „Why Gen Z… (It's Not X)”, personaje fixe **Dan și Maya**.
 **Un singur experiment pe episod** (de ex. doar thumbnail-ul în A/B), cu metrica fixată dinainte (CTR la 48 h).
 
+**Din analiza Kurzgesagt (10 dec 2026):** AI aproape mereu în unghi pe seria Gen Z; o poveste personală cu miză
+(Dan și Maya trec prin ceva real, nu doar ilustrează cifre); la titlu, pe lângă formula seriei, o variantă scurtă și
+tăioasă (3–7 cuvinte, afirmație cu emoție, „You”) pentru testul A/B; episoadele care merg primesc mai târziu o
+„Updated Version” când apar date noi. Date: `research/kurzgesagt-2026-12-10.md`.
+
 ### 3b. Schița vizuală (înainte de orice cod de scenă)
 
 - `plans/epNNN-visual.md`: pentru fiecare idee din script, **o metaforă vizuală** care explică ideea (nu „personaj +
