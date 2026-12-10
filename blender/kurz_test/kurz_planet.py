@@ -63,7 +63,7 @@ def toon_mat(name, stops, band=None, band_col=None, band_scale=6.0):
         wave = nt.nodes.new("ShaderNodeTexWave")
         wave.wave_type = "BANDS"; wave.bands_direction = "Z"
         wave.inputs["Scale"].default_value = band_scale
-        wave.inputs["Distortion"].default_value = 0.8
+        wave.inputs["Distortion"].default_value = 0.3
         wave.inputs["Detail"].default_value = 1.0
         nt.links.new(tc.outputs["Object"], wave.inputs["Vector"])
         r2 = nt.nodes.new("ShaderNodeValToRGB"); r2.color_ramp.interpolation = "CONSTANT"
@@ -155,8 +155,8 @@ planet.keyframe_insert("rotation_euler", frame=300)
 glow = sphere("Atmosphere", 2.42, (0, 0, 0), glow_mat("atmo", "#FFB27A", 2.2, 1.6), seg=64)
 
 # rings: two thin flat bands of different colours, tilted ~16 deg towards the camera (seen almost edge-on)
-TILT = (math.radians(16), math.radians(-12), 0)
-for i, (rad, w, c) in enumerate(((3.25, 0.30, ("#7A4A73", "#C98AA8", "#F3C6D3")), (3.95, 0.22, ("#5B4A86", "#9A8AD0", "#D9D0FF")))):
+TILT = (math.radians(-16), math.radians(-12), 0)
+for i, (rad, w, c) in enumerate(((3.25, 0.30, ("#9A5A8A", "#E59BBE", "#FFD9E6")), (3.95, 0.22, ("#6A5AA6", "#B6A6F0", "#ECE6FF")))):
     m = toon_mat(f"ring{i}", [(0.0, c[0]), (0.40, c[1]), (0.62, c[2])])
     bpy.ops.mesh.primitive_torus_add(major_radius=rad, minor_radius=w, major_segments=160, minor_segments=16,
                                      location=(0, 0, 0))
@@ -167,7 +167,7 @@ for i, (rad, w, c) in enumerate(((3.25, 0.30, ("#7A4A73", "#C98AA8", "#F3C6D3"))
 
 # ---------------------------------------------------------------- moon on an orbit (empty parent rotates)
 bpy.ops.object.empty_add(location=(0, 0, 0)); orbit = bpy.context.object; orbit.name = "Orbit"
-orbit.rotation_euler = (math.radians(24), math.radians(-12), 0)
+orbit.rotation_euler = (math.radians(-24), math.radians(-12), 0)
 moon = sphere("Moon", 0.38, (5.0, 0, 0), toon_mat("moon", [(0.0, "#2E3A6E"), (0.45, "#6C7FC4"), (0.62, "#B8C6F0"), (0.85, "#EEF2FF")]), seg=48)
 moon.parent = orbit
 orbit.keyframe_insert("rotation_euler", frame=1)
@@ -182,8 +182,8 @@ bpy.ops.mesh.primitive_cube_add(size=0.5); b = bpy.context.object; b.data.materi
 for sx in (-1, 1):
     bpy.ops.mesh.primitive_cube_add(size=1); p = bpy.context.object
     p.scale = (0.75, 0.02, 0.28); p.location = (sx * 0.68, 0, 0); p.data.materials.append(panel); p.parent = sat
-sat.location = (-7.5, 4.5, 3.0); sat.keyframe_insert("location", frame=1)
-sat.location = (7.5, 4.5, 3.6); sat.keyframe_insert("location", frame=300)
+sat.location = (-7.0, 6.0, -1.7); sat.keyframe_insert("location", frame=1)
+sat.location = (7.0, 6.0, -1.1); sat.keyframe_insert("location", frame=300)
 sat.rotation_euler = (0.3, 0.2, 0); sat.keyframe_insert("rotation_euler", frame=1)
 sat.rotation_euler = (0.3, 0.2, 3.0); sat.keyframe_insert("rotation_euler", frame=300)
 
