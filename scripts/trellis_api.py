@@ -12,7 +12,7 @@ os.makedirs("out", exist_ok=True)
 steps = json.loads(os.environ["TRELLIS_STEPS"])
 last = None
 for st in steps:
-    args = [handle_file(img) if a == "$IMG" else (last if a == "$LAST" else a) for a in st["args"]]
+    args = [handle_file(img) if a == "$IMG" else ((handle_file(last) if isinstance(last,str) else last) if a == "$LAST" else a) for a in st["args"]]
     print("call", st["api"], [str(a)[:60] for a in args], flush=True)
     r = c.predict(*args, api_name=st["api"])
     print("->", str(r)[:400], flush=True)
