@@ -2,10 +2,18 @@ name: trellis (image to 3D via HF Space, uses ZeroGPU quota)
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: "api | run", default: api}
-      image: {description: "path in repo", default: "graphics/char3d/maya_ref/maya_realistic_v1.jpg"}
-      steps: {description: "JSON list of {api, args}", default: "[]"}
-      name: {default: "maya_v1"}
+      mode:
+        description: "api or run"
+        default: "api"
+      image:
+        description: "path in repo"
+        default: "graphics/char3d/maya_ref/maya_realistic_v1.jpg"
+      calls:
+        description: "JSON list of api calls"
+        default: "[]"
+      name:
+        description: "output folder"
+        default: "maya_v1"
 permissions:
   contents: write
 jobs:
@@ -14,12 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
+        with:
+          python-version: "3.12"
       - run: pip install -q gradio_client
       - name: Call
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          TRELLIS_STEPS: ${{ inputs.steps }}
+          TRELLIS_STEPS: ${{ inputs.calls }}
         run: |
           if [ -z "$HF_TOKEN" ]; then echo "NO HF_TOKEN secret on this repo"; exit 1; fi
           T0=$(date +%s); python scripts/trellis_api.py ${{ inputs.mode }} "${{ inputs.image }}"; echo "seconds: $(( $(date +%s) - T0 ))"
