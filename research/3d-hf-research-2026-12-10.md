@@ -7,3 +7,6 @@
   de verificat teritoriul UE înainte de orice folosire); SAM 3D Objects (gated, SAM License, Gaussian splats) — nepotrivit.
 - Probă gratuită pe CPU (Blender 4.2 Cycles, umbrire „toon” din emisie, 12 sample-uri, ~9 s/cadru 1080p):
   `blender/kurz_test/kurz_planet.py` → `renders:blender/kurz_planet.mp4` (10 s: planetă cu inele, lună, sateliți, stele, push-in).
+- Probă personaje 3D (Dan și Maya ca marionete rotunde, aceeași mărime, pe o planetă mică; clipit, salut cu mâna,
+  vorbit, capete care se întorc, cameră care se rotește): `blender/kurz_test/kurz_chars.py` → `renders:blender/kurz_chars.mp4`.
+  ~4–6 s/cadru 1080p pe CPU. Limite: corp din piese rigide (fără articulații moi), fețe simple, umbrire „în trepte”.
