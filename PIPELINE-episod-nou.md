@@ -153,6 +153,11 @@
 12. Înainte de randare: `scripts/audit_frames.py <dir> scenes_epNNN <listă>` (text/carton peste fețe, capete tăiate,
    margini goale) + testul pe toate cadrele (nicio excepție) + foi de contact la 0,6 din fiecare desen, verificate
    vizual pentru: picioare, mâini și recuzită, fețe acoperite, ecrane goale.
+13. **Fără oameni giganți lângă alți oameni** (proprietarul, 10 dec 2026, după ep. 004, scena agentului imobiliar de la
+   3:05): toți oamenii care apar în aceeași scenă au aceeași mărime (aceeași scară, aceeași linie a solului); fără
+   „perspectivă” care face un personaj mult mai mare decât altul. Un prim-plan e un cadru separat, nu un personaj
+   mărit lângă alții mici. `audit_frames.py` semnalează „SCALE” când capetele din același cadru diferă cu peste 30%;
+   orice semnalare se repară înainte de randare.
 
 ## 7. Randare și verificare
 
