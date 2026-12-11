@@ -76,3 +76,6 @@ Verificare la sursă (YouTube, Advertiser-friendly content guidelines, answer/61
 - **reclame limitate: conținut educativ/documentar despre experiențe intime sau activitate sexuală; titluri/thumbnail-uri cu teme sexualizate**;
 - fără reclame: pornografie ca divertisment; titluri cu „porn” **dacă nu sunt în context educativ/documentar**; nuditate, acte sexuale chiar sugerate.
 Concluzie: video legal și permis pe YouTube, monetizabil, dar **cel mai probabil cu reclame limitate (iconiță galbenă)** din cauza temei și a cuvântului „porn”; se poate cere revizuire umană. Reguli de producție: doar date despre adulți (18+; Gen Z include și minori, deci niciun studiu sau personaj sub 18 ani), nimic sugestiv în imagine sau thumbnail, ton educativ, surse primare, fără sfaturi de „performanță”.
+
+### Observație (proprietarul, 20:10): căutarea „porn” pe YouTube estompează (blur) toate thumbnail-urile din rezultate
+Semn că YouTube tratează cuvântul ca sensibil. Estomparea ține de căutare, dar un titlu cu „porn” poate fi clasat ca sensibil și împins mai puțin pe Home (77% din traficul ep. 002 vine din Browse). Recomandare: titlu fără „porn” → **Why Gen Z Isn't Having Sex (It's Not What You Blame)**; mitul pornografiei rămâne în video, ca răsturnare. Decizia finală: proprietarul.
