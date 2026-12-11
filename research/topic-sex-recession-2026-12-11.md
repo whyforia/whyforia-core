@@ -69,3 +69,10 @@ Vecinii noștri reali (ep. 002, „Suggested”): „Your Life at Every Level of
 | 3 | Gen Z's Sex Recession, Explained | expresia de top din sugestii | generic, fără gol de curiozitate |
 | 4 | Gen Z Is Too Tired for Sex | scurt și tăios (regula Kurzgesagt) | nu începe cu expresia căutată; „tired” trebuie dovedit |
 | 5 | Why Gen Z Isn't Having Sex (And AI Will Make It Worse) | unghiul AI (ce a mers la ep. 001), curiozitate mare | afirmație despre viitor, trebuie susținută cu date despre companioni AI |
+
+### Titlu ales (proprietarul, 11 dec 2026, 19:45): **Why Gen Z Isn't Having Sex (It's Not Porn)**
+Verificare la sursă (YouTube, Advertiser-friendly content guidelines, answer/6162278, copie din 10 dec 2026):
+- reclame complete: discuții despre relații/sexualitate care nu se referă la act; educație sexuală negrafică;
+- **reclame limitate: conținut educativ/documentar despre experiențe intime sau activitate sexuală; titluri/thumbnail-uri cu teme sexualizate**;
+- fără reclame: pornografie ca divertisment; titluri cu „porn” **dacă nu sunt în context educativ/documentar**; nuditate, acte sexuale chiar sugerate.
+Concluzie: video legal și permis pe YouTube, monetizabil, dar **cel mai probabil cu reclame limitate (iconiță galbenă)** din cauza temei și a cuvântului „porn”; se poate cere revizuire umană. Reguli de producție: doar date despre adulți (18+; Gen Z include și minori, deci niciun studiu sau personaj sub 18 ani), nimic sugestiv în imagine sau thumbnail, ton educativ, surse primare, fără sfaturi de „performanță”.
