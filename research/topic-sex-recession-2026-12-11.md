@@ -25,3 +25,18 @@ Unghiul Universe 25: Zenn „The Calhoun Effect” 5.428.773 (7 luni); Casey Sim
 - Intră sub fraza-misiune (ce i se reproșează generației) și în seria „Why Gen Z… (It's Not X)”; pereche naturală cu ep. 002 (dating) și ep. 004 (copii). Unghi AI: companioni AI / chatboți de relație (de verificat cu surse).
 - Riscuri: (1) **monetizare**: subiect sexual → posibil „limited ads” dacă titlul/thumbnail-ul sunt sugestive; formulare educativă, thumbnail fără nimic sexual; (2) suprapunere cu ep. 002 → unghi diferit (corp, somn, telefon, AI, nu dating apps); (3) afirmațiile din postare trebuie verificate la sursă: Universe 25 e o interpretare contestată (nu „profeție”), „67% preferă somnul” fără sursă identificată, scăderea testosteronului ~1%/an (Travison et al. 2007) e documentată, cifrele Haidt sunt din cartea lui (contestate de unii cercetători).
 - De făcut înainte de decizie: **citirea 2 (viteza)** la ~24 h, abonații canalelor mici (Cole Hastings, Mori), sugestiile de căutare.
+
+## Unghiul general, nu doar Gen Z (proprietarul, 11 dec 2026, 19:39)
+Citirea 1 pentru expresii generale:
+| Video | Canal | Vizualizări | Vechime |
+|---|---|---|---|
+| Why Nobody is Having Sex Anymore (& why it matters) | Chris Williamson | 1.131.392 | 8 luni |
+| It's Not You. No One is Having Sex Anymore | The Infographics Show | 345.674 | 11 luni |
+| The Real Reason Nobody's Having Sex Anymore | Laura How | 56.512 | **3 zile** |
+| Why Is NO ONE Having Sex Anymore? | Late Night Ladki | 40.974 | 3 luni |
+| Half of Gen Z Has Never Had Sex. Here's Why | Kait Willett | 145.326 | 5 luni |
+| The Testosterone Conversation Nobody is Having | Seth Capehart MD | 787.261 | 5 luni |
+| The sex-starved marriage (TEDx) | Michele Weiner-Davis | 9.815.948 | 12 ani |
+| 10 Devastating Effects Of A Sexless Marriage On Men | Laura How | 547.278 | 1 an |
+
+Concluzie: unghiul general merge la fel de bine (căsătoriți, testosteron, telefon), dar videourile cu cele mai multe vizualizări recente sunt tot cele cu „Gen Z” în titlu (2,5M, 1,6M, 1,15M în 1–3 luni). Varianta hibridă: subiect general, cu Gen Z ca dovadă cea mai puternică și cu Dan și Maya + părinții lor (cuplu căsătorit) ca personaje.
