@@ -40,3 +40,32 @@ Citirea 1 pentru expresii generale:
 | 10 Devastating Effects Of A Sexless Marriage On Men | Laura How | 547.278 | 1 an |
 
 Concluzie: unghiul general merge la fel de bine (căsătoriți, testosteron, telefon), dar videourile cu cele mai multe vizualizări recente sunt tot cele cu „Gen Z” în titlu (2,5M, 1,6M, 1,15M în 1–3 luni). Varianta hibridă: subiect general, cu Gen Z ca dovadă cea mai puternică și cu Dan și Maya + părinții lor (cuplu căsătorit) ca personaje.
+
+## Direcția aleasă: Gen Z (proprietarul, 19:41). Research de titlu
+
+### Sugestii de căutare YouTube (11 dec 2026)
+- „why gen z isn…” → isn't dating; **isn't having**; isn't growing up; isn't getting married; isn't drinking; …; **isn't being intimate**
+- „gen z sex” → **gen z sex recession**; gen z sex recession channel 5; **gen z sex crisis**; gen z sexually active
+- „sex recession” → sex recession; **sex recession gen z**; sex recession channel 5; sex recession uk
+- „gen z intimacy” → **gen z intimacy avoidance**; gen z sex recession; **gen z fear of intimacy**
+- „gen z stopped” → gen z stopped dating; gen z stopped drinking; …; gen z not having kids
+
+### Prima pagină pe fiecare expresie
+| Expresie | Cine e sus | Încadrare |
+|---|---|---|
+| why gen z isn't having sex | Casey Simpson (883k abonați) 1,15M; Front Page (169k) 387k; silver fox (64k) 77k; Matt Cart 2.0 7,8k | **câștigabilă**: canale de 64–169k sunt pe prima pagină cu 77–387k |
+| gen z sex recession | Channel 5 2,5M; Casey Simpson; Vox; NYT; Front Page | blocată sus, mijlocul câștigabil |
+| sex recession | Sky News, NYT, Megyn Kelly, Triggernometry | **blocată** (presă, podcasturi mari) |
+| why gen z isn't being intimate | silver fox (64k) #1 cu 77k; Cole Hastings (884k) 422k; Dr. Ana 264k | câștigabilă, volum mediu |
+| gen z intimacy avoidance | Dr. Ana; canale mici 9,8k și 275 | volum mic |
+
+Vecinii noștri reali (ep. 002, „Suggested”): „Your Life at Every Level of Looks as a Man”, „Why Men Stopped Chasing Women”, „The Chad Era”.
+
+### Titluri-candidat (expresia căutată la început)
+| # | Titlu | Pentru | Contra |
+|---|---|---|---|
+| 1 | Why Gen Z Isn't Having Sex (It's Not Porn) | expresia exactă cu cea mai mare cerere + formatul seriei; răstoarnă vina nr. 1 din comentarii/videouri („porn”, „gooning”) | „porn” în titlu crește riscul de reclame limitate; fișa de fapte trebuie să arate că pornografia nu e cauza principală |
+| 2 | Why Gen Z Isn't Having Sex (It's Not What You Blame) | același câștig de căutare, fără cuvântul riscant | mai vag, mai puțin curios |
+| 3 | Gen Z's Sex Recession, Explained | expresia de top din sugestii | generic, fără gol de curiozitate |
+| 4 | Gen Z Is Too Tired for Sex | scurt și tăios (regula Kurzgesagt) | nu începe cu expresia căutată; „tired” trebuie dovedit |
+| 5 | Why Gen Z Isn't Having Sex (And AI Will Make It Worse) | unghiul AI (ce a mers la ep. 001), curiozitate mare | afirmație despre viitor, trebuie susținută cu date despre companioni AI |
