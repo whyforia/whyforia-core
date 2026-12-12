@@ -81,3 +81,15 @@ Concluzie: video legal și permis pe YouTube, monetizabil, dar **cel mai probabi
 Semn că YouTube tratează cuvântul ca sensibil. Estomparea ține de căutare, dar un titlu cu „porn” poate fi clasat ca sensibil și împins mai puțin pe Home (77% din traficul ep. 002 vine din Browse). Recomandare: titlu fără „porn” → **Why Gen Z Isn't Having Sex (It's Not What You Blame)**; mitul pornografiei rămâne în video, ca răsturnare. Decizia finală: proprietarul.
 - Verificat (20:12): căutarea „why gen z isn't having sex” **nu** estompează rezultatele (thumbnail-uri clare, Casey Simpson 1,1M, silver fox, Front Page „GEN Z SEX CRISIS”). Estomparea apare la căutări de un singur cuvânt explicit („sex”, „porn”), nu la titluri care conțin „sex” într-o frază. Videourile mari cu „Sex” în titlu (2,5M, 1,15M) au fost recomandate normal → „sex” în titlu nu blochează distribuția; „porn” rămâne evitat.
 - Verificat (20:16): căutarea titlului complet „Why Gen Z Isn't Having Sex (It's Not Porn)” scoate din rezultate videourile mari (Casey Simpson 1,15M, Channel 5 2,5M, Lindsiann 1,6M, Front Page 387k) și aduce altele, mai mici (533, 3,5k, 4,5k). Cuvântul „porn” schimbă ce arată YouTube. Căutarea simplă „why gen z isn't having sex” rămâne cu cererea mare. Încă un motiv pentru titlul fără „porn”.
+
+## Citirea 2 (viteza), 12 dec 2026, ~23:59 (≈28 h după citirea 1)
+| Video | Citirea 1 | Citirea 2 | Creștere ~28 h |
+|---|---|---|---|
+| Channel 5 – Investigating Gen Z's Sex Recession | 2.543.636 | 2.556.692 | **+13.056** |
+| Lindsiann – why love is f*cked for gen z | 1.638.472 | 1.641.465 | +2.993 |
+| Casey Simpson – Why Gen Z Isn't Having Sex | 1.154.286 | 1.155.341 | +1.055 |
+| Cole Hastings – Gen Z's Sex Recession | 92.664 | 93.553 | +889 |
+| Mori – The Gen Z Sex Situation Just Got Worse | 107.738 | 107.754 | +16 |
+| silver fox / Front Page / Vox | — | — | +136…+145 fiecare |
+| **NOU:** Caroline Konstnar – I Tried to Fix the Sex Recession | — | **44.994 în 5 ore** | — |
+Verdict: **tema e vie** (videoul de 1 lună încă +13k/zi; un video nou face ~45k în 5 h). Trece testul de interes recent.
