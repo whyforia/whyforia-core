@@ -186,6 +186,9 @@ tăioasă (3–7 cuvinte, afirmație cu emoție, „You”) pentru testul A/B; e
 19. **Oamenii în vehicule stau înăuntru** (ep. 005 la 4:10, Dan „peste” autobuz): în autobuz, mașină, tren se vede
    doar partea de sus a corpului prin geam, decupată de caroserie (personajul e desenat ÎNAINTEA caroseriei, cu
    geamul transparent), așezat sau ținându-se de bară; niciodată corpul întreg desenat peste vehicul.
+   Unelte: `graphics/motion/posture.py` (`sit_on_bed`, `lie_in_bed`, `seat_chair`, `at_laptop`, `sofa_for`,
+   `stool`, `big`), cu care scaunul/patul/canapeaua se desenează exact la înălțimea șezutului, iar textul mare are
+   contur; `kit02` are `hair_style="granny"`, `wrinkles=True`, `glasses=True` pentru personaje în vârstă.
 20. **Revizia completă, nu prin sondaj**: înainte de fiecare randare se verifică **fiecare desen** pe foi de contact
    (la 0,1, 0,5 și 0,9 din durată) după lista 1–20, iar orice scenă îndoielnică se redesenează, nu se lasă.
 

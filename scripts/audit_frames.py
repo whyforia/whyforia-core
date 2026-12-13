@@ -38,11 +38,20 @@ def draw(self,ctx,t,x,y,facing=1,action="idle",**kw):
     if kw.get("alpha",1.0)>0.15:
         s=self.scale*self.L["h"]*1.45
         seated=kw.get("seat") or action=="sit"
+        if seated:   # owner, 13 Dec 2026: a seated person sits on something drawn in the frame
+            EV.append(("hip","",ctx.user_to_device(x,y-84*s)))
+        if action=="type":
+            EV.append(("typist","",ctx.user_to_device(x,y)))
         hy=y+s*(-150-210-52+(66 if seated else 0)); hx=x+2*s*facing
         c=ctx.user_to_device(hx,hy); e=ctx.user_to_device(hx+50*s,hy)
         EV.append(("head",self.L.get("hair_style",""),(c,math.hypot(e[0]-c[0],e[1]-c[1]))))
     return real_draw(self,ctx,t,x,y,facing,action,**kw)
 kit02.Char.draw=draw
+real_laptop=kit02.laptop
+def laptop(ctx,t,x,y,s=1.0,facing=1,**kw):
+    EV.append(("laptop","",ctx.user_to_device(x,y)))
+    return real_laptop(ctx,t,x,y,s,facing,**kw)
+for m in (kit02,S): m.laptop=laptop
 durs=collections.defaultdict(float)
 for ln in open(sys.argv[3]):
     m=re.match(r'\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(\w+)/(\d+)',ln)
@@ -57,6 +66,7 @@ for k,fn in S.SHOTS.items():
     d=durs.get(k,4.0)
     for t in [i*d/8 for i in range(9)]:
         EV.clear()
+        if hasattr(S,"SEATS"): S.SEATS.clear()
         s_=cairo.ImageSurface(cairo.FORMAT_ARGB32,1920,1080); c=cairo.Context(s_)
         try: fn(c,t,d)
         except Exception as e: errs.append((k,t,repr(e))); break
@@ -72,6 +82,18 @@ for k,fn in S.SHOTS.items():
         rs=[h[2][1] for _,h in heads if h[2][1]>8]
         if len(rs)>1 and max(rs)/min(rs)>1.3:   # owner, 10 Dec 2026: no giants next to other people in the same scene
             bad.append((k,round(t,2),"SCALE","people of different size in one scene",f"{max(rs)/min(rs):.2f}x"))
+        seats=list(getattr(S,"SEATS",[]))
+        for e in EV:
+            if e[0]=="hip":
+                hx,hy=e[2]
+                if not any(x0-10<=hx<=x1+10 and abs(hy-sy)<40 for x0,x1,sy in seats):
+                    bad.append((k,round(t,2),"FLOAT","seated with nothing under the hip",f"{hx:.0f},{hy:.0f}"))
+            if e[0]=="laptop":
+                lx,ly=e[2]
+                near=[h for h in EV if h[0]=="head" and abs(h[2][0][0]-lx)<600]
+                typ=[h for h in EV if h[0]=="typist" and abs(h[2][0]-lx)<600]
+                if near and not typ:
+                    bad.append((k,round(t,2),"HANDS","person at a laptop, hands not on the keys",f"{lx:.0f},{ly:.0f}"))
         for i,e in enumerate(EV):
             if e[0] in("text","card","bubble"):
                 for j,h in heads:
