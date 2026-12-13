@@ -164,6 +164,40 @@ tăioasă (3–7 cuvinte, afirmație cu emoție, „You”) pentru testul A/B; e
    mărit lângă alții mici. `audit_frames.py` semnalează „SCALE” când capetele din același cadru diferă cu peste 30%;
    orice semnalare se repară înainte de randare.
 
+14. **Personajele stau pe ceva real** (proprietarul, 13 dec 2026, ep. 005 la 0:07, 2:17, 2:54, 3:27): cine e așezat
+   are sub șezut un scaun, o canapea, un pat sau o bancă desenate în acel cadru, cu șezutul lipit de suprafață
+   (nicio „poză de șezut” în aer, nici pe jumătate pe margine); picioarele ajung la podea sau atârnă natural de pe
+   marginea patului. Cine „stă în pat cu telefonul” stă **întins** (sau sprijinit cu spatele de pernă), cu capul pe
+   pernă, corpul pe saltea, telefonul în mână deasupra feței, ca un om real. `audit_frames.py` → „FLOAT” pentru
+   orice personaj în poza de șezut fără mobilă sub el.
+15. **Mâinile pe tastatură** (proprietarul, 13 dec 2026, ep. 005 la 0:41, problemă văzută în mai multe videouri):
+   cine lucrează la laptop sau tastează pe telefon are mâinile pe tastatură / pe ecran, cu degetele mișcându-se
+   mărunt (tastat), nu dă din mâini în aer. Laptopul stă în fața lui, la înălțimea mâinilor. `audit_frames.py` →
+   „HANDS” când un laptop deschis e lângă un personaj ale cărui mâini nu sunt pe el.
+16. **Textul mare se citește pe orice fundal** (proprietarul, 13 dec 2026, ep. 005 la 1:18, cifra „31%”): cifrele
+   și titlurile mari au culoare deschisă (crem/alb sau culoare saturată) cu **contur gros închis** (≥ 6 px la
+   1080p) și umbră; niciodată text închis pe fundal închis sau cerneală peste un inel/grafic închis. Contrast
+   minim 4,5:1 față de fundalul de sub text (`audit_frames.py` → „CONTRAST”).
+17. **Etichetele stau în cadrul lor și nu sunt tăiate de obiecte** (ep. 005 la 2:14: „DAN · 24” tăiat de rama
+   ferestrei): eticheta are chenarul ei, pe un fundal liber, în afara oricărui obiect desenat peste.
+18. **Vârsta se vede din desen** (ep. 005 la 3:44): părinții și bunicii au păr cărunt/alb sau chelie, ochelari,
+   eventual riduri/umeri lăsați, alte haine; nu arată ca prietenii de 24 de ani ai personajelor. Scenele cu mai
+   mulți oameni într-un pat/pe o canapea trebuie să aibă sens clar pentru spectator (cine sunt, de ce stau acolo).
+19. **Oamenii în vehicule stau înăuntru** (ep. 005 la 4:10, Dan „peste” autobuz): în autobuz, mașină, tren se vede
+   doar partea de sus a corpului prin geam, decupată de caroserie (personajul e desenat ÎNAINTEA caroseriei, cu
+   geamul transparent), așezat sau ținându-se de bară; niciodată corpul întreg desenat peste vehicul.
+20. **Revizia completă, nu prin sondaj**: înainte de fiecare randare se verifică **fiecare desen** pe foi de contact
+   (la 0,1, 0,5 și 0,9 din durată) după lista 1–20, iar orice scenă îndoielnică se redesenează, nu se lasă.
+
+### 5b. Vocea: sunet de studio, nivel constant (proprietarul, 13 dec 2026, după ep. 005)
+
+- Fiecare replică trece prin lanțul de studio (`sound/voice_chain.py`): high-pass 70 Hz, curățare zgomot ușoară,
+  EQ (corp 150–200 Hz, prezență 3–4 kHz, aer 10 kHz), de-esser, compresor 3:1, **normalizare per replică la același
+  nivel** (−18 LUFS integrat pe replică, ±0,5 dB) înainte de mix, apoi limitare pe master la −14 LUFS.
+- Verificare automată în mix: nivelul vocii măsurat pe ferestre de 3 s (LUFS short-term) nu variază cu mai mult de
+  ±2 dB între replici; o replică în afara pragului se reface sau se reechilibrează.
+- Muzica stă cu cel puțin 18 dB sub voce și se micșorează automat sub vorbire (ducking).
+
 ## 7. Randare și verificare
 
 - `render-episode.yml`: `ep=epNNN`, `scale=1` → 1080p + previzualizare 720p în Release `epNNN-render-N`;
