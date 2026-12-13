@@ -194,7 +194,7 @@ tăioasă (3–7 cuvinte, afirmație cu emoție, „You”) pentru testul A/B; e
 
 ### 5b. Vocea: sunet de studio, nivel constant (proprietarul, 13 dec 2026, după ep. 005)
 
-- Fiecare replică trece prin lanțul de studio (`sound/voice_chain.py`): high-pass 70 Hz, curățare zgomot ușoară,
+- Fiecare replică trece prin lanțul de studio (`sound/voice_chain.py`, apelat din `load()` al mixului episodului): high-pass 70 Hz, curățare zgomot ușoară,
   EQ (corp 150–200 Hz, prezență 3–4 kHz, aer 10 kHz), de-esser, compresor 3:1, **normalizare per replică la același
   nivel** (−18 LUFS integrat pe replică, ±0,5 dB) înainte de mix, apoi limitare pe master la −14 LUFS.
 - Verificare automată în mix: nivelul vocii măsurat pe ferestre de 3 s (LUFS short-term) nu variază cu mai mult de
