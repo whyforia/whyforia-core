@@ -39,3 +39,9 @@ Subiect-mamă: Kurzgesagt „AI Just Crossed the Terrifying Line” 25M (2 luni)
 Tendința generală a lunii (căutare „AI”, ultima lună, după vizualizări): Kurzgesagt „This AI Company Has No Shame” 10,7M în 12 zile; DOAC „They Hid the 60-Page AI Report” 10,2M.
 
 Testul „100 de canale”: ce e doar al nostru = povestea animată a celor 1.200 de agenți pe „message board” + legătura cu AI 2027 (al nostru) + partea cinstită (Microsoft nu a dat dovezi).
+
+## 3. Ce se caută ACUM (verificat 16 dec, 10:45, după cererea proprietarului)
+- Google Trends, căutare pe YouTube, SUA, ultimele 7 zile: **„neuralese” a avut vârful pe 9–10 dec și acum e aproape de zero**; „ai secret language” ≈ 0; **„ai 2027” e constant, de ~2x peste media lui „neuralese”, și urcă ușor pe 15–16 dec**; „gen z” e mult peste toate (dar e un termen general).
+- Sugestiile YouTube: la „ai ” apare **„ai 2027”** printre primele 4; „neuralese” are sugestii (ai language, computerphile) dar nu apare la „ai ” sau „microsoft ”.
+- Trending now (Google, SUA, Tehnologie, 48 h): „OpenAI Skydive” 100k+ (lansare de produs; tutoriale, nu formatul nostru).
+- Concluzie: subiectul rămâne, dar **ambalajul pornește de la „AI 2027” (căutat acum), nu de la „neuralese” (căutarea s-a stins)**. Vizualizările despre neuralese vin din Home și știri, nu din căutare.
