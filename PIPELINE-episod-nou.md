@@ -191,6 +191,16 @@ tăioasă (3–7 cuvinte, afirmație cu emoție, „You”) pentru testul A/B; e
    contur; `kit02` are `hair_style="granny"`, `wrinkles=True`, `glasses=True` pentru personaje în vârstă.
 20. **Revizia completă, nu prin sondaj**: înainte de fiecare randare se verifică **fiecare desen** pe foi de contact
    (la 0,1, 0,5 și 0,9 din durată) după lista 1–20, iar orice scenă îndoielnică se redesenează, nu se lasă.
+21. **Mâinile nu se mișcă degeaba** (proprietarul, 18 dec 2026): stau pe lângă corp; gest doar când scena îl cere.
+22. **Obiectele stau corect în mână**: prinse de degete, în poziția în care le-ai ține în realitate; nimic lipit
+   lângă mână sau plutind în dreptul ei.
+23. **Niciun ecran gol**: TV, monitor, laptop, telefon, tabletă au mereu ceva pe ecran (imagine, meniu, mesaj,
+   lumină în mișcare).
+24. **Bebelușul ținut de un adult stă natural**: în brațe (o mână sub fund, una la ceafă/spate), în marsupiu lipit
+   de piept sau în spate; capul lui sprijinit, picioarele în jos; niciodată „agățat” în aer lângă adult.
+25. **Nimic nu plutește în aer fără motiv**: obiectele stau pe o suprafață, în mână sau cad vizibil.
+26. **Scenele se îmbină perfect**: de la un cadru la altul, aceleași haine, aceeași cameră, aceleași obiecte la
+   locul lor; fiecare scenă se analizează în detaliu înainte de previzualizare (lista 1–26).
 
 ### 5b. Vocea: sunet de studio, nivel constant (proprietarul, 13 dec 2026, după ep. 005)
 
