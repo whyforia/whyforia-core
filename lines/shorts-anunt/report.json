@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cta9",
+    "text": "The full film is coming soon. Subscribe, and you'll know the moment it's out.",
+    "ok": true,
+    "tries": [
+      {
+        "seed": 11,
+        "ok": true,
+        "dur_s": 4.4,
+        "words_heard": 1.0,
+        "heard": "The full film is coming soon. Subscribe, and you'll know the moment it's out.",
+        "gen_s": 2.6
+      }
+    ]
+  },
+  {
+    "id": "cta10",
+    "text": "The full film is coming soon. Subscribe, so you don't miss it.",
+    "ok": true,
+    "tries": [
+      {
+        "seed": 11,
+        "ok": true,
+        "dur_s": 4.07,
+        "words_heard": 1.0,
+        "heard": "The full film is coming soon. Subscribe so you don't miss it.",
+        "gen_s": 2.4
+      }
+    ]
+  },
+  {
+    "id": "cta11",
+    "text": "The whole story is coming soon. Subscribe, and you'll be the first to see it.",
+    "ok": true,
+    "tries": [
+      {
+        "seed": 11,
+        "ok": true,
+        "dur_s": 4.4,
+        "words_heard": 1.0,
+        "heard": "The whole story is coming soon. Subscribe and you'll be the first to see it.",
+        "gen_s": 3.1
+      }
+    ]
+  }
+]
