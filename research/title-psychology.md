@@ -83,3 +83,7 @@ Tipare:
 - Eden. What makes a good YouTube thumbnail? https://eden.so/blog/what-makes-a-good-youtube-thumbnail/
 - YouTube Help: Thumbnail & title tips (https://support.google.com/youtube/answer/12340300); A/B test titles & thumbnails (https://support.google.com/youtube/answer/16391400)
 - The Conversation (2022): fascinația pentru escroci. https://theconversation.com/were-obsessed-with-shows-about-con-artists-like-inventing-anna-the-fascination-lies-in-how-easily-these-people-can-dupe-us-177535
+
+## 30 dec 2026: titlul la persoana I bate eticheta (măsurat)
+Canalul That Was You (463 de abonați, animații de 8–9 min) face 106k, 38k și 27k cu titluri-situație la persoana I: „My Sister Was Always Sick, So My Parents Forgot Me”, „My Little Brother Called Me Mom. I Was 11.”. Pe același canal, etichetele („Gifted Kid”, „Funny Friend”) fac 1–3k. Miniatura: copilul care plânge + 3 cuvinte („THEY FORGOT ME.”).
+Consecință propusă pentru noi (hotărăște proprietarul): titlul spune situația întreagă, iar cuvântul enigmatic („TEN DAYS”) trece pe miniatură.
