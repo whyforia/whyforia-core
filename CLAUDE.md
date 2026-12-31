@@ -73,6 +73,7 @@ Al doilea canal YouTube al proprietarului, **separat complet de Siphon Files**: 
 | 2026-12-30 | **Cele 5 Short-uri de anunț (ep. 009–013) sunt PUBLICE** (proprietarul, 14:09; urcate de el, completate de Claude): linkuri și texte în `shorts/texte.md`. La publicarea fiecărui film: „video asociat” = filmul |
 | 2026-12-30 | **Publicare progresivă (proprietarul, 14:28):** nu se mai fac publice mai multe videouri sau Short-uri deodată. Totul se urcă **unlisted**; fiecare devine public pe rând, doar când spune proprietarul. Cele 5 Short-uri deja publice rămân așa |
 | 2026-12-31 | **Tot ce era gata e urcat (proprietarul, 00:01): ep. 008 GTA 6 `3ELopKtmwbI`, unlisted.** Unlisted: 010 `gkhM8iCP1sE`, 011 `k7tXi-LbwBs`, 012 `c0whEqIszUw`, 013 `Z3TyDpI5Sis`, toate cu ecran de final; 009 `PMf5Vyj04rI` e public. Un film mare se urcă fără fereastră: bucăți de 90 MB pe un branch temporar, lipite în pagină (File din mai multe Blob), apoi branch-ul se șterge |
+| 2026-12-31 | **Naratorul îndeamnă la abonare (proprietarul, 23:28):** în filmele viitoare, o singură frază (cel mult 5 s), imediat după un moment interesant, scrisă în scenariu de la început; plus una scurtă pe ecranul de final. Filmele deja urcate rămân neatinse. Regula completă: `reconstituit-core/docs/adr/013-indemnul-la-abonare.md` |
 ## 3. Ce urmează (în ordine)
 
 > ✅ Ep. 004 („Why Gen Z Isn't Having Kids”) e PUBLIC din 15 dec 2026, 00:01 (`LvVwkpXYK8I`). Ep. 005 e gata (4K `whyforia-ep005` Release `ep005-render-4`), de urcat la 3–4 zile după ep. 004.
